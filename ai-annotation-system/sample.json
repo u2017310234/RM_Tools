@@ -1,0 +1,47 @@
+{
+  "title": "AI 註釋系統測試文檔",
+  "content": [
+    {
+      "id": 1,
+      "text": "人工智能技術正在快速發展，為教育領域帶來革命性變化。"
+    },
+    {
+      "id": 2,
+      "text": "個性化學習系統能夠根據學生的學習習慣，提供定制化的教學內容和學習路徑。"
+    },
+    {
+      "id": 3,
+      "text": "然而，AI 技術的實施需要考慮成本、培訓和數據隱私等問題。"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "type": "summary",
+      "content": "這是文章的開篇，點出了 AI 在教育領域的重要作用，使用「革命性變化」突出影響力。",
+      "targetContentId": 1,
+      "targetText": "革命性變化"
+    },
+    {
+      "id": 2,
+      "type": "logic",
+      "content": "此段使用因果邏輯：因為系統能分析學習習慣，所以能提供個性化服務。邏輯鏈完整。",
+      "targetContentId": 2,
+      "targetText": "個性化學習系統"
+    },
+    {
+      "id": 3,
+      "type": "fact",
+      "content": "根據教育技術報告，成本確實是實施 AI 的主要障礙，約60%的學校面臨此問題。",
+      "targetContentId": 3,
+      "targetText": "成本"
+    },
+    {
+      "id": 4,
+      "type": "grammar",
+      "content": "建議將「數據隱私等問題」改為「數據隱私保護等問題」，表述更準確。",
+      "targetContentId": 3,
+      "targetText": "數據隱私"
+    }
+  ]
+}

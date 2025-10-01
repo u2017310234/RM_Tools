@@ -1,0 +1,241 @@
+{
+  "financial_news": [
+    {
+      "name": "Reuters Finance",
+      "url": "https://www.reuters.com/business/finance/",
+      "rss_feed": "https://feeds.reuters.com/reuters/businessNews",
+      "category": "finance",
+      "priority": "high",
+      "enabled": true,
+      "update_interval": 900,
+      "language": "en",
+      "keywords": ["sanctions", "compliance", "OFAC", "embargo", "financial crime"]
+    },
+    {
+      "name": "Bloomberg",
+      "url": "https://www.bloomberg.com/politics",
+      "rss_feed": "https://feeds.bloomberg.com/politics/news.rss",
+      "category": "finance",
+      "priority": "high",
+      "enabled": true,
+      "update_interval": 900,
+      "language": "en",
+      "keywords": ["sanctions", "trade war", "economic measures", "compliance"]
+    },
+    {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/world",
+      "rss_feed": "https://www.ft.com/rss/world",
+      "category": "finance",
+      "priority": "high",
+      "enabled": true,
+      "update_interval": 1200,
+      "language": "en",
+      "keywords": ["sanctions", "banking", "compliance", "regulatory"]
+    },
+    {
+      "name": "Wall Street Journal",
+      "url": "https://www.wsj.com/news/politics",
+      "rss_feed": "https://feeds.a.dj.com/rss/RSSPolitics.xml",
+      "category": "finance",
+      "priority": "high",
+      "enabled": true,
+      "update_interval": 1200,
+      "language": "en",
+      "keywords": ["sanctions", "Treasury", "OFAC", "financial institutions"]
+    }
+  ],
+  "compliance_specialist": [
+    {
+      "name": "Compliance Week",
+      "url": "https://www.complianceweek.com/",
+      "rss_feed": "https://www.complianceweek.com/rss.xml",
+      "category": "compliance",
+      "priority": "critical",
+      "enabled": true,
+      "update_interval": 1800,
+      "language": "en",
+      "keywords": ["sanctions compliance", "AML", "KYC", "regulatory", "enforcement"]
+    },
+    {
+      "name": "Thomson Reuters Regulatory Intelligence",
+      "url": "https://www.thomsonreuters.com/en/products-services/government/regulatory-intelligence.html",
+      "category": "compliance",
+      "priority": "critical",
+      "enabled": false,
+      "update_interval": 3600,
+      "language": "en",
+      "api_required": true
+    },
+    {
+      "name": "JD Supra - Sanctions",
+      "url": "https://www.jdsupra.com/law-news/sanctions/",
+      "rss_feed": "https://www.jdsupra.com/rss/sanctions.xml",
+      "category": "legal",
+      "priority": "medium",
+      "enabled": true,
+      "update_interval": 3600,
+      "language": "en",
+      "keywords": ["sanctions", "OFAC", "legal analysis", "compliance"]
+    }
+  ],
+  "international_news": [
+    {
+      "name": "BBC World",
+      "url": "https://www.bbc.com/news/world",
+      "rss_feed": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "category": "news",
+      "priority": "medium",
+      "enabled": true,
+      "update_interval": 1800,
+      "language": "en",
+      "keywords": ["sanctions", "international relations", "trade", "diplomacy"]
+    },
+    {
+      "name": "CNN Politics",
+      "url": "https://www.cnn.com/politics",
+      "rss_feed": "http://rss.cnn.com/rss/cnn_allpolitics.rss",
+      "category": "news",
+      "priority": "medium",
+      "enabled": true,
+      "update_interval": 1800,
+      "language": "en",
+      "keywords": ["sanctions", "foreign policy", "trade policy"]
+    },
+    {
+      "name": "Associated Press",
+      "url": "https://apnews.com/hub/business",
+      "rss_feed": "https://apnews.com/index.rss",
+      "category": "news",
+      "priority": "medium",
+      "enabled": true,
+      "update_interval": 1800,
+      "language": "en",
+      "keywords": ["sanctions", "international business", "trade"]
+    }
+  ],
+  "chinese_sources": [
+    {
+      "name": "新浪财经",
+      "url": "https://finance.sina.com.cn/",
+      "rss_feed": "http://rss.sina.com.cn/roll/finance/hot_roll.xml",
+      "category": "finance",
+      "priority": "medium",
+      "enabled": true,
+      "update_interval": 1800,
+      "language": "zh-CN",
+      "keywords": ["制裁", "合规", "金融监管", "国际制裁", "贸易限制"]
+    },
+    {
+      "name": "财新网",
+      "url": "http://www.caixin.com/",
+      "rss_feed": "http://www.caixin.com/rss/all.xml",
+      "category": "finance",
+      "priority": "medium",
+      "enabled": true,
+      "update_interval": 1800,
+      "language": "zh-CN",
+      "keywords": ["制裁", "金融合规", "监管", "风险管控"]
+    },
+    {
+      "name": "第一财经",
+      "url": "https://www.yicai.com/",
+      "category": "finance",
+      "priority": "medium",
+      "enabled": true,
+      "update_interval": 1800,
+      "language": "zh-CN",
+      "keywords": ["制裁", "合规风险", "国际贸易", "金融监管"]
+    }
+  ],
+  "industry_publications": [
+    {
+      "name": "AML Intelligence",
+      "url": "https://www.amlintelligence.com/",
+      "category": "compliance",
+      "priority": "high",
+      "enabled": true,
+      "update_interval": 3600,
+      "language": "en",
+      "keywords": ["sanctions", "AML", "compliance", "financial crime"]
+    },
+    {
+      "name": "Global Trade Review",
+      "url": "https://www.gtreview.com/",
+      "category": "trade",
+      "priority": "medium",
+      "enabled": true,
+      "update_interval": 7200,
+      "language": "en",
+      "keywords": ["trade sanctions", "export controls", "compliance"]
+    },
+    {
+      "name": "Risk.net",
+      "url": "https://www.risk.net/",
+      "rss_feed": "https://www.risk.net/rss",
+      "category": "risk",
+      "priority": "high",
+      "enabled": true,
+      "update_interval": 3600,
+      "language": "en",
+      "keywords": ["operational risk", "compliance", "regulatory risk"]
+    }
+  ],
+  "social_media": [
+    {
+      "platform": "twitter",
+      "accounts": [
+        "@USTreasury",
+        "@OFACsanctions", 
+        "@FinCEN",
+        "@UN_News",
+        "@EUCouncil",
+        "@HMTreasury"
+      ],
+      "keywords": ["#sanctions", "#OFAC", "#compliance", "#AML", "#financialcrime"],
+      "enabled": true,
+      "update_interval": 600,
+      "max_posts": 50,
+      "priority": "medium",
+      "api_required": true
+    },
+    {
+      "platform": "linkedin",
+      "search_terms": [
+        "sanctions compliance",
+        "OFAC enforcement",
+        "financial sanctions",
+        "trade compliance"
+      ],
+      "enabled": false,
+      "update_interval": 3600,
+      "max_posts": 20,
+      "priority": "low",
+      "api_required": true
+    }
+  ],
+  "collection_settings": {
+    "concurrent_requests": 5,
+    "request_timeout": 30,
+    "retry_count": 3,
+    "retry_delay": 5,
+    "user_agent": "SanctionsNewsBot/1.0 (compliance monitoring)",
+    "content_filtering": {
+      "min_content_length": 200,
+      "max_content_length": 50000,
+      "exclude_keywords": ["advertisement", "sponsored", "promotion"],
+      "duplicate_threshold": 0.8
+    },
+    "language_detection": {
+      "enabled": true,
+      "supported_languages": ["en", "zh-CN", "zh-TW"],
+      "confidence_threshold": 0.7
+    },
+    "relevance_scoring": {
+      "sanctions_keywords_weight": 0.4,
+      "compliance_keywords_weight": 0.3,
+      "source_authority_weight": 0.2,
+      "recency_weight": 0.1
+    }
+  }
+}

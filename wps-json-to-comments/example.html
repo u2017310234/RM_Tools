@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WPS JSON转批注工具 - 使用示例</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .section h2 {
+            color: #34495e;
+            margin-top: 0;
+        }
+        .code-block {
+            background-color: #2d3748;
+            color: #f7fafc;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: "Consolas", "Monaco", monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .json-example {
+            background-color: #e8f5e8;
+            border: 1px solid #4caf50;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background-color: #2980b9;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .step {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .feature-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #4caf50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 WPS JSON转批注工具 - 使用指南</h1>
+        
+        <div class="section">
+            <h2>📋 功能特性</h2>
+            <ul class="feature-list">
+                <li>将JSON格式文本转换为WPS文档批注</li>
+                <li>支持复杂嵌套的JSON结构</li>
+                <li>自动格式化JSON数据，提高可读性</li>
+                <li>可配置的样式和显示选项</li>
+                <li>批量处理多个JSON文本</li>
+                <li>JSON格式验证和错误提示</li>
+                <li>支持数组和对象的层级限制</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🚀 快速开始</h2>
+            
+            <div class="step">
+                <h3>步骤 1: 在WPS中加载脚本</h3>
+                <p>在WPS文档中，按 <code>Alt + F11</code> 打开VBA编辑器，创建新模块并复制脚本代码。</p>
+            </div>
+
+            <div class="step">
+                <h3>步骤 2: 准备JSON数据</h3>
+                <p>准备要转换的JSON格式文本，例如：</p>
+                <div class="json-example">
+<pre>{
+  "用户信息": {
+    "姓名": "张三",
+    "年龄": 30,
+    "技能": ["JavaScript", "Python", "Java"],
+    "地址": {
+      "省份": "北京市",
+      "城市": "北京市",
+      "详细地址": "朝阳区某某路123号"
+    }
+  },
+  "项目经验": [
+    {
+      "项目名称": "电商系统",
+      "技术栈": ["React", "Node.js", "MongoDB"],
+      "开发时间": "2023-01"
+    }
+  ]
+}</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <h3>步骤 3: 选择文档位置</h3>
+                <p>在WPS文档中选择要添加批注的文本位置。</p>
+            </div>
+
+            <div class="step">
+                <h3>步骤 4: 执行转换</h3>
+                <p>调用API函数进行转换。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💻 代码示例</h2>
+            
+            <h3>基本使用方法</h3>
+            <div class="code-block">
+<pre>// 方法1: 快速转换选中的JSON文本
+const result = WPSJSONCommentAPI.quickConvert();
+WPSJSONCommentAPI.showResult(result);
+
+// 方法2: 手动指定JSON文本
+const converter = WPSJSONCommentAPI.createConverter();
+const jsonText = '{"name": "张三", "age": 30}';
+const result = converter.convertJSONToComments(jsonText);
+WPSJSONCommentAPI.showResult(result);</pre>
+            </div>
+
+            <h3>高级配置</h3>
+            <div class="code-block">
+<pre>// 自定义配置选项
+const options = {
+    maxDepth: 3,        // 最大嵌套层级
+    arrayMaxItems: 5    // 数组最大显示项数
+};
+
+const converter = WPSJSONCommentAPI.createConverter();
+const result = converter.convertJSONToComments(jsonText, options);</pre>
+            </div>
+
+            <h3>批量处理</h3>
+            <div class="code-block">
+<pre>// 批量转换多个JSON
+const jsonTexts = [
+    '{"user": "user1", "data": [1,2,3]}',
+    '{"user": "user2", "data": [4,5,6]}',
+    '{"user": "user3", "data": [7,8,9]}'
+];
+
+const converter = WPSJSONCommentAPI.createConverter();
+const results = converter.batchConvertJSONToComments(jsonTexts);
+results.forEach(result => {
+    console.log(result.message);
+});</pre>
+            </div>
+
+            <h3>JSON验证</h3>
+            <div class="code-block">
+<pre>// 验证JSON格式
+const jsonText = '{"name": "test", "invalid": }'; // 无效JSON
+const validation = WPSJSONCommentAPI.utils.validateJSON(jsonText);
+if (!validation.valid) {
+    alert('JSON格式错误: ' + validation.message);
+}</pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⚙️ 配置选项</h2>
+            <p>您可以通过修改 <code>CONFIG</code> 对象来自定义工具的行为：</p>
+            <div class="code-block">
+<pre>const CONFIG = {
+    // 批注样式配置
+    commentStyle: {
+        backgroundColor: '#FFFF99',  // 背景色
+        fontColor: '#000000',        // 字体颜色
+        fontSize: 10                 // 字体大小
+    },
+    // JSON解析配置
+    parseConfig: {
+        maxDepth: 5,      // 最大嵌套深度
+        arrayMaxItems: 10 // 数组最大显示项数
+    }
+};</pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📝 实际应用场景</h2>
+            
+            <h3>1. API响应数据文档化</h3>
+            <p>将API返回的JSON数据转换为批注，便于在技术文档中说明数据结构。</p>
+            
+            <h3>2. 配置文件说明</h3>
+            <p>为配置文件中的JSON配置项添加详细的批注说明。</p>
+            
+            <h3>3. 数据分析报告</h3>
+            <p>在报告中添加JSON格式的数据样本作为批注。</p>
+            
+            <h3>4. 代码审查</h3>
+            <p>在代码审查文档中添加JSON数据结构的批注说明。</p>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ 注意事项</h3>
+            <ul>
+                <li>确保WPS文档已打开且处于可编辑状态</li>
+                <li>JSON文本必须格式正确，否则会转换失败</li>
+                <li>过于复杂的JSON结构可能会导致批注内容过长</li>
+                <li>建议在使用前先用 <code>validateJSON</code> 验证JSON格式</li>
+                <li>批注的样式会根据WPS的主题设置有所不同</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🔧 故障排除</h2>
+            
+            <h3>常见问题及解决方案：</h3>
+            
+            <h4>1. "请先选择要添加批注的文本位置" 错误</h4>
+            <p><strong>解决方案：</strong> 确保在WPS文档中选中了文本或将光标放在要添加批注的位置。</p>
+            
+            <h4>2. JSON格式错误</h4>
+            <p><strong>解决方案：</strong> 使用 <code>WPSJSONCommentAPI.utils.validateJSON()</code> 验证JSON格式，或使用在线JSON验证工具检查。</p>
+            
+            <h4>3. 批注样式不生效</h4>
+            <p><strong>解决方案：</strong> 检查WPS版本兼容性，某些旧版本可能不支持所有样式属性。</p>
+            
+            <h4>4. 脚本执行失败</h4>
+            <p><strong>解决方案：</strong> 确保WPS宏功能已启用，检查安全设置允许运行宏。</p>
+        </div>
+
+        <div class="section">
+            <h2>📚 API参考</h2>
+            
+            <h3>主要方法</h3>
+            <ul>
+                <li><code>WPSJSONCommentAPI.quickConvert()</code> - 快速转换选中文本</li>
+                <li><code>WPSJSONCommentAPI.createConverter()</code> - 创建转换器实例</li>
+                <li><code>WPSJSONCommentAPI.showResult(result)</code> - 显示操作结果</li>
+                <li><code>WPSJSONCommentAPI.utils.validateJSON(text)</code> - 验证JSON格式</li>
+                <li><code>WPSJSONCommentAPI.utils.beautifyJSON(text)</code> - 美化JSON格式</li>
+                <li><code>WPSJSONCommentAPI.utils.minifyJSON(text)</code> - 压缩JSON格式</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="wps-json-converter.js"></script>
+    <script>
+        // 示例测试代码
+        function testJSONValidation() {
+            const testJSON = '{"name": "测试", "data": [1,2,3]}';
+            const result = WPSJSONCommentAPI.utils.validateJSON(testJSON);
+            console.log('JSON验证结果:', result);
+        }
+        
+        // 页面加载完成后执行测试
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('WPS JSON转批注工具已加载');
+            testJSONValidation();
+        });
+    </script>
+</body>
+</html>

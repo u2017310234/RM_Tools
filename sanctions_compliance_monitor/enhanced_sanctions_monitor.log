@@ -1,0 +1,180 @@
+2025-09-28 12:28:15,928 - __main__ - INFO - 🎯 Starting Enhanced Sanctions Compliance Monitoring Cycle...
+2025-09-28 12:28:15,928 - __main__ - INFO - 🚀 Initializing Enhanced Sanctions Compliance Monitor with Gemini + Firecrawl MCP...
+2025-09-28 12:28:15,929 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 12:28:15,930 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 12:28:15,931 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 12:28:15,931 - __main__ - INFO - ✅ All enhanced components initialized successfully
+2025-09-28 12:28:15,932 - __main__ - INFO - 📊 Starting enhanced data collection...
+2025-09-28 12:28:15,932 - data_collection.sanctions_collector - INFO - Collecting OFAC sanctions data...
+2025-09-28 12:28:29,497 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC SDN List
+2025-09-28 12:28:39,450 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC Consolidated List
+2025-09-28 12:28:39,450 - data_collection.sanctions_collector - INFO - Collecting UN sanctions data...
+2025-09-28 12:28:44,046 - data_collection.sanctions_collector - INFO - Collected 1000 entries from UN Security Council Sanctions List
+2025-09-28 12:28:44,046 - data_collection.sanctions_collector - INFO - Collecting EU sanctions data...
+2025-09-28 12:28:44,998 - data_collection.sanctions_collector - ERROR - Failed to collect from EU Consolidated Sanctions List: HTTP 403: Forbidden
+2025-09-28 12:28:44,998 - data_collection.sanctions_collector - INFO - Collecting UK sanctions data...
+2025-09-28 12:28:45,256 - data_collection.sanctions_collector - ERROR - Failed to collect from UK HM Treasury Sanctions List: HTTP 404: Not Found
+2025-09-28 12:28:45,257 - data_collection.sanctions_collector - INFO - Collected 999 unique sanctions entries
+2025-09-28 12:28:45,259 - __main__ - INFO - 📋 Collected 999 sanctions entries
+2025-09-28 12:28:45,260 - data_collection.enhanced_news_collector - INFO - Starting enhanced news collection with Firecrawl MCP + Gemini
+2025-09-28 12:28:45,260 - data_collection.firecrawl_collector - INFO - Crawling news from reuters_finance
+2025-09-28 12:28:45,260 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:28:45,722 - data_collection.firecrawl_collector - INFO - Collected 0 articles from reuters_finance
+2025-09-28 12:28:47,724 - data_collection.firecrawl_collector - INFO - Crawling news from bloomberg_politics
+2025-09-28 12:28:47,724 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:28:48,926 - data_collection.firecrawl_collector - INFO - Collected 0 articles from bloomberg_politics
+2025-09-28 12:28:50,928 - data_collection.firecrawl_collector - INFO - Crawling news from reuters_world
+2025-09-28 12:28:50,928 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:28:51,340 - data_collection.firecrawl_collector - INFO - Collected 0 articles from reuters_world
+2025-09-28 12:28:53,342 - data_collection.firecrawl_collector - INFO - Crawling news from ft_world
+2025-09-28 12:28:53,342 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:28:53,857 - data_collection.firecrawl_collector - INFO - Collected 0 articles from ft_world
+2025-09-28 12:28:55,859 - data_collection.firecrawl_collector - INFO - Crawling news from treasury_gov
+2025-09-28 12:28:55,860 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:29:06,233 - data_collection.firecrawl_collector - INFO - Collected 0 articles from treasury_gov
+2025-09-28 12:29:08,236 - data_collection.enhanced_news_collector - INFO - === Enhanced Collection Statistics ===
+2025-09-28 12:29:08,236 - data_collection.enhanced_news_collector - INFO - Total articles processed: 0
+2025-09-28 12:29:08,237 - data_collection.enhanced_news_collector - INFO - Successful crawls: 0
+2025-09-28 12:29:08,237 - data_collection.enhanced_news_collector - INFO - Failed crawls: 0
+2025-09-28 12:29:08,237 - data_collection.enhanced_news_collector - INFO - Sanctions-related articles: 0
+2025-09-28 12:29:08,237 - data_collection.enhanced_news_collector - INFO - Articles mentioning OFAC: 0
+2025-09-28 12:29:08,237 - __main__ - INFO - 🔍 Collected 0 enhanced news articles with Gemini analysis
+2025-09-28 12:29:08,237 - __main__ - INFO - 🧠 Starting intelligent analysis with Gemini...
+2025-09-28 12:29:08,237 - __main__ - INFO - 🎯 Completed intelligent analysis: 0 assessments, 0 high-risk items
+2025-09-28 12:29:08,238 - __main__ - INFO - 🚨 Generating intelligent alerts...
+2025-09-28 12:29:08,238 - __main__ - INFO - 📢 Generated 0 alerts, 0 critical, 0 notifications sent
+2025-09-28 12:29:08,238 - __main__ - INFO - 📄 Generating enhanced report in html format...
+2025-09-28 12:29:08,251 - __main__ - INFO - ✅ Enhanced report saved to reports/sanctions_compliance_report_20250928_122908.html
+2025-09-28 12:29:08,251 - __main__ - ERROR - ❌ Enhanced monitoring cycle failed: Object of type datetime is not JSON serializable
+2025-09-28 12:41:48,523 - __main__ - INFO - 🎯 Starting Enhanced Sanctions Compliance Monitoring Cycle...
+2025-09-28 12:41:48,523 - __main__ - INFO - 🚀 Initializing Enhanced Sanctions Compliance Monitor with Gemini + Firecrawl MCP...
+2025-09-28 12:41:48,523 - __main__ - ERROR - ❌ Failed to initialize components: EnhancedNewsCollector.__init__() takes from 1 to 2 positional arguments but 3 were given
+2025-09-28 12:41:48,524 - __main__ - ERROR - ❌ Enhanced monitoring cycle failed: EnhancedNewsCollector.__init__() takes from 1 to 2 positional arguments but 3 were given
+2025-09-28 12:43:41,036 - __main__ - INFO - 🎯 Starting Enhanced Sanctions Compliance Monitoring Cycle...
+2025-09-28 12:43:41,037 - __main__ - INFO - 🚀 Initializing Enhanced Sanctions Compliance Monitor with Gemini + Firecrawl MCP...
+2025-09-28 12:43:41,037 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 12:43:41,038 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 12:43:41,038 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 12:43:41,039 - __main__ - INFO - ✅ All enhanced components initialized successfully
+2025-09-28 12:43:41,039 - __main__ - INFO - 📊 Starting enhanced data collection...
+2025-09-28 12:43:41,039 - data_collection.sanctions_collector - INFO - Collecting OFAC sanctions data...
+2025-09-28 12:43:54,607 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC SDN List
+2025-09-28 12:44:06,591 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC Consolidated List
+2025-09-28 12:44:06,592 - data_collection.sanctions_collector - INFO - Collecting UN sanctions data...
+2025-09-28 12:44:10,971 - data_collection.sanctions_collector - INFO - Collected 1000 entries from UN Security Council Sanctions List
+2025-09-28 12:44:10,971 - data_collection.sanctions_collector - INFO - Collecting EU sanctions data...
+2025-09-28 12:44:11,922 - data_collection.sanctions_collector - ERROR - Failed to collect from EU Consolidated Sanctions List: HTTP 403: Forbidden
+2025-09-28 12:44:11,923 - data_collection.sanctions_collector - INFO - Collecting UK sanctions data...
+2025-09-28 12:44:12,768 - data_collection.sanctions_collector - ERROR - Failed to collect from UK HM Treasury Sanctions List: HTTP 404: Not Found
+2025-09-28 12:44:12,768 - data_collection.sanctions_collector - INFO - Collected 999 unique sanctions entries
+2025-09-28 12:44:12,770 - __main__ - INFO - 📋 Collected 999 sanctions entries
+2025-09-28 12:44:12,771 - data_collection.enhanced_news_collector - INFO - Starting enhanced news collection with Firecrawl MCP + Gemini
+2025-09-28 12:44:12,771 - data_collection.firecrawl_collector - INFO - Crawling news from reuters_finance
+2025-09-28 12:44:12,771 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:44:12,784 - data_collection.firecrawl_collector - INFO - Collected 0 articles from reuters_finance
+2025-09-28 12:44:14,786 - data_collection.firecrawl_collector - INFO - Crawling news from bloomberg_politics
+2025-09-28 12:44:14,786 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:44:15,814 - data_collection.firecrawl_collector - INFO - Collected 0 articles from bloomberg_politics
+2025-09-28 12:44:17,816 - data_collection.firecrawl_collector - INFO - Crawling news from reuters_world
+2025-09-28 12:44:17,816 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:44:18,100 - data_collection.firecrawl_collector - INFO - Collected 0 articles from reuters_world
+2025-09-28 12:44:20,102 - data_collection.firecrawl_collector - INFO - Crawling news from ft_world
+2025-09-28 12:44:20,103 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:44:21,129 - data_collection.firecrawl_collector - INFO - Collected 0 articles from ft_world
+2025-09-28 12:44:23,131 - data_collection.firecrawl_collector - INFO - Crawling news from treasury_gov
+2025-09-28 12:44:23,131 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 12:44:32,497 - data_collection.firecrawl_collector - INFO - Collected 0 articles from treasury_gov
+2025-09-28 12:44:34,500 - data_collection.enhanced_news_collector - INFO - === Enhanced Collection Statistics ===
+2025-09-28 12:44:34,500 - data_collection.enhanced_news_collector - INFO - Total articles processed: 0
+2025-09-28 12:44:34,500 - data_collection.enhanced_news_collector - INFO - Successful crawls: 0
+2025-09-28 12:44:34,500 - data_collection.enhanced_news_collector - INFO - Failed crawls: 0
+2025-09-28 12:44:34,500 - data_collection.enhanced_news_collector - INFO - Sanctions-related articles: 0
+2025-09-28 12:44:34,501 - data_collection.enhanced_news_collector - INFO - Articles mentioning OFAC: 0
+2025-09-28 12:44:34,501 - __main__ - INFO - 🔍 Collected 0 enhanced news articles with Gemini analysis
+2025-09-28 12:44:34,501 - __main__ - INFO - 🧠 Starting intelligent analysis with Gemini...
+2025-09-28 12:44:34,501 - __main__ - INFO - 🎯 Completed intelligent analysis: 0 assessments, 0 high-risk items
+2025-09-28 12:44:34,501 - __main__ - INFO - 🚨 Generating intelligent alerts...
+2025-09-28 12:44:34,501 - __main__ - INFO - 📢 Generated 0 alerts, 0 critical, 0 notifications sent
+2025-09-28 12:44:34,501 - __main__ - INFO - 📄 Generating enhanced report in html format...
+2025-09-28 12:44:34,515 - __main__ - INFO - ✅ Enhanced report saved to reports/sanctions_compliance_report_20250928_124434.html
+2025-09-28 12:44:34,515 - __main__ - ERROR - ❌ Enhanced monitoring cycle failed: Object of type datetime is not JSON serializable
+2025-09-28 13:24:00,109 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 13:24:00,116 - utils.simple_cache_manager - INFO - ✅ Loaded 1 cache entries
+2025-09-28 13:24:00,116 - data_collection.enhanced_news_collector - INFO - Starting enhanced news collection with Firecrawl MCP + Gemini
+2025-09-28 13:24:00,116 - data_collection.firecrawl_collector - INFO - Crawling news from reuters_finance
+2025-09-28 13:24:00,117 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:24:00,423 - data_collection.firecrawl_collector - INFO - Collected 0 articles from reuters_finance
+2025-09-28 13:24:02,426 - data_collection.firecrawl_collector - INFO - Crawling news from bloomberg_politics
+2025-09-28 13:24:02,426 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:24:03,527 - data_collection.firecrawl_collector - INFO - Collected 0 articles from bloomberg_politics
+2025-09-28 13:24:05,528 - data_collection.firecrawl_collector - INFO - Crawling news from reuters_world
+2025-09-28 13:24:05,529 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:24:05,584 - data_collection.firecrawl_collector - INFO - Collected 0 articles from reuters_world
+2025-09-28 13:24:07,587 - data_collection.firecrawl_collector - INFO - Crawling news from ft_world
+2025-09-28 13:24:07,587 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:24:08,431 - data_collection.firecrawl_collector - INFO - Collected 0 articles from ft_world
+2025-09-28 13:24:10,433 - data_collection.firecrawl_collector - INFO - Crawling news from treasury_gov
+2025-09-28 13:24:10,433 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:24:18,903 - data_collection.firecrawl_collector - INFO - Collected 0 articles from treasury_gov
+2025-09-28 13:24:20,906 - data_collection.enhanced_news_collector - INFO - === Enhanced Collection Statistics ===
+2025-09-28 13:24:20,906 - data_collection.enhanced_news_collector - INFO - Total articles processed: 0
+2025-09-28 13:24:20,906 - data_collection.enhanced_news_collector - INFO - Successful crawls: 0
+2025-09-28 13:24:20,906 - data_collection.enhanced_news_collector - INFO - Failed crawls: 0
+2025-09-28 13:24:20,906 - data_collection.enhanced_news_collector - INFO - Sanctions-related articles: 0
+2025-09-28 13:24:20,907 - data_collection.enhanced_news_collector - INFO - Articles mentioning OFAC: 0
+2025-09-28 13:28:39,191 - __main__ - INFO - 🚀 Initializing Enhanced Sanctions Compliance Monitor with Gemini + Firecrawl MCP...
+2025-09-28 13:28:39,192 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 13:28:39,192 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 13:28:39,192 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 13:28:39,193 - __main__ - INFO - ✅ All enhanced components initialized successfully
+2025-09-28 13:28:39,194 - utils.simple_cache_manager - INFO - ✅ Loaded 1 cache entries
+2025-09-28 13:28:55,769 - __main__ - INFO - 🎯 Starting Enhanced Sanctions Compliance Monitoring Cycle...
+2025-09-28 13:28:55,769 - __main__ - INFO - 🚀 Initializing Enhanced Sanctions Compliance Monitor with Gemini + Firecrawl MCP...
+2025-09-28 13:28:55,770 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 13:28:55,770 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 13:28:55,771 - analysis.gemini_analyzer - INFO - ✅ Initialized Gemini model: gemini-2.5-flash
+2025-09-28 13:28:55,771 - __main__ - INFO - ✅ All enhanced components initialized successfully
+2025-09-28 13:28:55,771 - __main__ - INFO - 📊 Starting enhanced data collection...
+2025-09-28 13:28:55,772 - data_collection.sanctions_collector - INFO - Collecting OFAC sanctions data...
+2025-09-28 13:29:10,068 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC SDN List
+2025-09-28 13:29:20,998 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC Consolidated List
+2025-09-28 13:29:20,998 - data_collection.sanctions_collector - INFO - Collecting UN sanctions data...
+2025-09-28 13:29:25,394 - data_collection.sanctions_collector - INFO - Collected 1000 entries from UN Security Council Sanctions List
+2025-09-28 13:29:25,394 - data_collection.sanctions_collector - INFO - Collecting EU sanctions data...
+2025-09-28 13:29:26,227 - data_collection.sanctions_collector - ERROR - Failed to collect from EU Consolidated Sanctions List: HTTP 403: Forbidden
+2025-09-28 13:29:26,227 - data_collection.sanctions_collector - INFO - Collecting UK sanctions data...
+2025-09-28 13:29:27,436 - data_collection.sanctions_collector - ERROR - Failed to collect from UK HM Treasury Sanctions List: HTTP 404: Not Found
+2025-09-28 13:29:27,437 - data_collection.sanctions_collector - INFO - Collected 999 unique sanctions entries
+2025-09-28 13:29:27,438 - __main__ - INFO - 📋 Collected 999 sanctions entries
+2025-09-28 13:29:27,440 - utils.simple_cache_manager - INFO - ✅ Loaded 1 cache entries
+2025-09-28 13:29:27,440 - data_collection.enhanced_news_collector - INFO - Starting enhanced news collection with Firecrawl MCP + Gemini
+2025-09-28 13:29:27,440 - data_collection.firecrawl_collector - INFO - Crawling news from reuters_finance
+2025-09-28 13:29:27,440 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:29:27,748 - data_collection.firecrawl_collector - INFO - Collected 0 articles from reuters_finance
+2025-09-28 13:29:29,751 - data_collection.firecrawl_collector - INFO - Crawling news from bloomberg_politics
+2025-09-28 13:29:29,751 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:29:30,679 - data_collection.firecrawl_collector - INFO - Collected 0 articles from bloomberg_politics
+2025-09-28 13:29:32,681 - data_collection.firecrawl_collector - INFO - Crawling news from reuters_world
+2025-09-28 13:29:32,682 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:29:32,944 - data_collection.firecrawl_collector - INFO - Collected 0 articles from reuters_world
+2025-09-28 13:29:34,946 - data_collection.firecrawl_collector - INFO - Crawling news from ft_world
+2025-09-28 13:29:34,946 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:29:36,205 - data_collection.firecrawl_collector - INFO - Collected 0 articles from ft_world
+2025-09-28 13:29:38,207 - data_collection.firecrawl_collector - INFO - Crawling news from treasury_gov
+2025-09-28 13:29:38,208 - data_collection.firecrawl_collector - WARNING - ⚠️  Firecrawl API key not configured, using fallback crawling
+2025-09-28 13:29:47,594 - data_collection.firecrawl_collector - INFO - Collected 0 articles from treasury_gov
+2025-09-28 13:29:49,597 - data_collection.enhanced_news_collector - INFO - === Enhanced Collection Statistics ===
+2025-09-28 13:29:49,597 - data_collection.enhanced_news_collector - INFO - Total articles processed: 0
+2025-09-28 13:29:49,597 - data_collection.enhanced_news_collector - INFO - Successful crawls: 0
+2025-09-28 13:29:49,597 - data_collection.enhanced_news_collector - INFO - Failed crawls: 0
+2025-09-28 13:29:49,597 - data_collection.enhanced_news_collector - INFO - Sanctions-related articles: 0
+2025-09-28 13:29:49,597 - data_collection.enhanced_news_collector - INFO - Articles mentioning OFAC: 0
+2025-09-28 13:29:49,598 - __main__ - INFO - 🔍 Collected 0 enhanced news articles with Gemini analysis
+2025-09-28 13:29:49,598 - __main__ - INFO - 📊 Cache statistics: 1 entries, 0.0% hit rate, 0.2MB
+2025-09-28 13:29:49,599 - __main__ - INFO - 🧠 Starting intelligent analysis with Gemini...
+2025-09-28 13:29:49,599 - __main__ - INFO - 🎯 Completed intelligent analysis: 0 assessments, 0 high-risk items
+2025-09-28 13:29:49,599 - __main__ - INFO - 🚨 Generating intelligent alerts...
+2025-09-28 13:29:49,599 - __main__ - INFO - 📢 Generated 0 alerts, 0 critical, 0 notifications sent
+2025-09-28 13:29:49,599 - __main__ - INFO - 📄 Generating enhanced report in html format...
+2025-09-28 13:29:49,614 - __main__ - INFO - ✅ Enhanced report saved to reports/sanctions_compliance_report_20250928_132949.html
+2025-09-28 13:29:49,614 - __main__ - ERROR - ❌ Enhanced monitoring cycle failed: Object of type datetime is not JSON serializable

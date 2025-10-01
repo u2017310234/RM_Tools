@@ -1,0 +1,140 @@
+{
+  "system": {
+    "name": "Excel/WPS 工作簿差异对比工具",
+    "version": "1.0.0",
+    "description": "支持麒麟操作系统的Excel/WPS工作簿差异对比工具",
+    "author": "开发团队",
+    "license": "MIT"
+  },
+  "platform": {
+    "supported_os": [
+      "Kylin",
+      "UOS",
+      "Deepin",
+      "Ubuntu",
+      "CentOS",
+      "RHEL",
+      "Windows",
+      "macOS"
+    ],
+    "optimized_for": [
+      "kylin",
+      "uos"
+    ],
+    "python_version_min": "3.7",
+    "encoding": {
+      "default": "utf-8",
+      "fallback": "gbk",
+      "console": "utf-8"
+    }
+  },
+  "file_support": {
+    "input_formats": [
+      ".xlsx",
+      ".xlsm",
+      ".et",
+      ".ett",
+      ".xls"
+    ],
+    "output_formats": [
+      ".xlsx",
+      ".txt",
+      ".html"
+    ],
+    "max_file_size_mb": 100,
+    "max_rows": 1048576,
+    "max_columns": 16384
+  },
+  "comparison": {
+    "detect_types": [
+      "value",
+      "formula",
+      "format"
+    ],
+    "ignore_empty_cells": true,
+    "case_sensitive": false,
+    "precision_digits": 10,
+    "timeout_seconds": 300
+  },
+  "output": {
+    "report_formats": [
+      "txt",
+      "excel",
+      "html"
+    ],
+    "highlight_colors": {
+      "value_diff": "#C6EFCE",
+      "formula_diff": "#FFEB9C",
+      "new_content": "#FFD700",
+      "deleted_content": "#FFC0CB"
+    },
+    "directory_name": "diff_reports",
+    "backup_enabled": true
+  },
+  "performance": {
+    "chunk_size": 1000,
+    "memory_limit_mb": 512,
+    "parallel_processing": true,
+    "cache_enabled": true,
+    "temp_cleanup": true
+  },
+  "localization": {
+    "default_language": "zh_CN",
+    "supported_languages": [
+      "zh_CN",
+      "en_US"
+    ],
+    "date_format": "%Y-%m-%d %H:%M:%S",
+    "number_format": "comma"
+  },
+  "security": {
+    "validate_paths": true,
+    "check_permissions": true,
+    "sanitize_filenames": true,
+    "max_path_length": 260,
+    "allowed_extensions_only": true
+  },
+  "kylin_specific": {
+    "font_paths": [
+      "/usr/share/fonts",
+      "/usr/local/share/fonts",
+      "/opt/kingsoft/wps-office/office6/fonts"
+    ],
+    "temp_directory": "~/.cache/excel_workbook_diff",
+    "config_directory": "~/.config/excel_workbook_diff",
+    "log_directory": "~/.local/share/excel_workbook_diff/logs",
+    "wps_integration": {
+      "enabled": true,
+      "search_paths": [
+        "/opt/kingsoft/wps-office",
+        "/usr/lib/office6",
+        "/opt/wps-office",
+        "/usr/local/wps-office"
+      ],
+      "executables": {
+        "et": "et",
+        "wps": "wps",
+        "wpp": "wpp"
+      }
+    },
+    "desktop_integration": {
+      "create_shortcut": true,
+      "register_mime_types": true,
+      "add_to_context_menu": false
+    }
+  },
+  "logging": {
+    "enabled": true,
+    "level": "INFO",
+    "file": "excel_workbook_diff.log",
+    "max_size_mb": 10,
+    "backup_count": 5,
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  },
+  "updates": {
+    "check_enabled": false,
+    "update_url": "",
+    "check_interval_days": 7,
+    "auto_download": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "firecrawl": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/path/to/firecrawl-server",
+        "run",
+        "firecrawl-mcp"
+      ],
+      "env": {
+        "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"
+      }
+    }
+  },
+  "apis": {
+    "gemini": {
+      "model": "gemini-2.5-flash",
+      "max_tokens": 8192,
+      "temperature": 0.3
+    },
+    "firecrawl": {
+      "api_key": "${FIRECRAWL_API_KEY}",
+      "base_url": "https://api.firecrawl.dev"
+    }
+  },
+  "features": {
+    "intelligent_crawling": true,
+    "semantic_analysis": true,
+    "entity_extraction": true,
+    "risk_assessment": true,
+    "multilingual_support": true
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "sanctions_keywords": {
+    "english": {
+      "primary": [
+        "sanctions", "sanctioned", "sanctioning",
+        "OFAC", "SDN", "designated", "designation",
+        "embargo", "embargoed", "trade restrictions",
+        "blocked", "frozen assets", "asset freeze",
+        "prohibited", "restricted party",
+        "export controls", "import ban",
+        "financial sanctions", "economic sanctions"
+      ],
+      "secondary": [
+        "compliance violation", "enforcement action",
+        "penalty", "fine", "civil monetary penalty",
+        "license required", "general license",
+        "specific license", "authorization required",
+        "blocked person", "blocked entity",
+        "sectoral sanctions", "correspondent banking",
+        "u-turn transactions", "facilitation"
+      ],
+      "entities": [
+        "Treasury Department", "OFAC",
+        "FinCEN", "BIS", "Commerce Department",
+        "State Department", "Justice Department",
+        "Federal Reserve", "OCC", "FDIC"
+      ]
+    },
+    "chinese": {
+      "primary": [
+        "制裁", "经济制裁", "金融制裁",
+        "禁运", "贸易制裁", "贸易限制",
+        "冻结资产", "资产冻结", "冻结",
+        "限制清单", "黑名单", "制裁清单",
+        "出口管制", "进口禁令",
+        "合规", "合规风险", "违规"
+      ],
+      "secondary": [
+        "监管处罚", "执法行动", "罚款",
+        "许可证要求", "授权许可",
+        "被制裁实体", "被制裁个人",
+        "金融机构", "银行合规",
+        "反洗钱", "了解客户", "尽职调查"
+      ],
+      "entities": [
+        "美国财政部", "欧盟", "联合国",
+        "英国财政部", "加拿大", "澳大利亚",
+        "日本", "新加坡", "香港金管局"
+      ]
+    }
+  },
+  "risk_indicators": {
+    "high_risk": [
+      "new sanctions", "additional sanctions",
+      "expanded sanctions", "enhanced sanctions",
+      "enforcement action", "violation",
+      "penalty imposed", "license revoked",
+      "designation", "added to list",
+      "blocked immediately", "freeze order"
+    ],
+    "medium_risk": [
+      "under review", "investigation",
+      "preliminary determination", "proposed rule",
+      "consultation", "guidance update",
+      "license application", "exemption request",
+      "compliance advisory", "industry notice"
+    ],
+    "low_risk": [
+      "routine update", "administrative change",
+      "clarification", "FAQ update",
+      "technical amendment", "editorial revision",
+      "republication", "consolidation"
+    ]
+  },
+  "entity_types": {
+    "individuals": [
+      "person", "individual", "national",
+      "citizen", "resident", "official",
+      "executive", "director", "owner",
+      "beneficial owner", "affiliate"
+    ],
+    "organizations": [
+      "entity", "company", "corporation",
+      "organization", "institution", "agency",
+      "government", "ministry", "department",
+      "bank", "financial institution",
+      "vessel", "aircraft", "subsidiary"
+    ],
+    "sectors": [
+      "defense", "energy", "financial",
+      "technology", "telecommunications",
+      "mining", "metals", "chemicals",
+      "aerospace", "maritime", "aviation"
+    ]
+  },
+  "geographic_indicators": {
+    "high_risk_countries": [
+      "Iran", "North Korea", "Syria", "Cuba",
+      "Russia", "Belarus", "Myanmar",
+      "Venezuela", "Afghanistan", "Iraq",
+      "Libya", "Somalia", "Sudan", "Yemen"
+    ],
+    "high_risk_regions": [
+      "Crimea", "Donetsk", "Luhansk",
+      "South Ossetia", "Abkhazia",
+      "Transnistria"
+    ],
+    "monitoring_countries": [
+      "China", "Hong Kong", "Singapore",
+      "UAE", "Turkey", "Lebanon",
+      "Pakistan", "India", "Malaysia"
+    ]
+  },
+  "compliance_terms": {
+    "aml_kyc": [
+      "anti-money laundering", "AML",
+      "know your customer", "KYC",
+      "customer due diligence", "CDD",
+      "enhanced due diligence", "EDD",
+      "politically exposed person", "PEP",
+      "beneficial ownership", "BO",
+      "suspicious activity report", "SAR"
+    ],
+    "trade_compliance": [
+      "export administration regulations", "EAR",
+      "international traffic in arms", "ITAR",
+      "commerce control list", "CCL",
+      "export control classification", "ECCN",
+      "dual-use", "military end-use",
+      "denied persons list", "DPL",
+      "entity list", "unverified list"
+    ]
+  },
+  "sentiment_modifiers": {
+    "escalation": [
+      "escalate", "expand", "strengthen",
+      "tighten", "intensify", "broaden",
+      "comprehensive", "sweeping", "unprecedented"
+    ],
+    "de_escalation": [
+      "lift", "remove", "ease", "relax",
+      "suspend", "waive", "exemption",
+      "general license", "carve-out"
+    ],
+    "urgency": [
+      "immediate", "emergency", "urgent",
+      "critical", "severe", "serious",
+      "significant", "substantial", "major"
+    ]
+  },
+  "keyword_weights": {
+    "sanctions_keywords": {
+      "primary": 1.0,
+      "secondary": 0.7,
+      "entities": 0.8
+    },
+    "risk_indicators": {
+      "high_risk": 1.0,
+      "medium_risk": 0.6,
+      "low_risk": 0.3
+    },
+    "geographic_indicators": {
+      "high_risk_countries": 0.9,
+      "high_risk_regions": 0.8,
+      "monitoring_countries": 0.5
+    },
+    "sentiment_modifiers": {
+      "escalation": 0.8,
+      "de_escalation": -0.5,
+      "urgency": 0.7
+    }
+  },
+  "matching_rules": {
+    "fuzzy_matching": {
+      "enabled": true,
+      "threshold": 0.85,
+      "max_distance": 2
+    },
+    "phrase_matching": {
+      "enabled": true,
+      "max_phrase_length": 5,
+      "require_exact_order": false
+    },
+    "case_sensitivity": false,
+    "stemming": {
+      "enabled": true,
+      "languages": ["english", "chinese"]
+    },
+    "synonyms": {
+      "enabled": true,
+      "custom_synonyms": {
+        "OFAC": ["Office of Foreign Assets Control", "Treasury OFAC"],
+        "SDN": ["Specially Designated National", "Specially Designated Nationals"],
+        "UN": ["United Nations", "UN Security Council"],
+        "EU": ["European Union", "European Council"]
+      }
+    }
+  }
+}

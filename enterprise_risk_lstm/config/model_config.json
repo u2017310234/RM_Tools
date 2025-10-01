@@ -1,0 +1,99 @@
+{
+  "model": {
+    "type": "lstm",
+    "architecture": {
+      "input_size": 50,
+      "hidden_size": 128,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "bidirectional": false
+    },
+    "output": {
+      "mode": "classification",
+      "num_classes": 2,
+      "activation": "sigmoid"
+    },
+    "regularization": {
+      "l2_weight": 0.0001,
+      "dropout_rate": 0.2,
+      "gradient_clipping": 1.0
+    }
+  },
+  "training": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "epochs": 100,
+    "early_stopping": {
+      "patience": 10,
+      "min_delta": 0.001
+    },
+    "optimizer": "adam",
+    "loss_function": "binary_crossentropy",
+    "validation_split": 0.2
+  },
+  "data": {
+    "sequence_length": 12,
+    "prediction_horizon": 1,
+    "features": {
+      "financial": [
+        "revenue",
+        "profit",
+        "cash_flow",
+        "debt_ratio",
+        "asset_turnover",
+        "current_ratio",
+        "quick_ratio",
+        "roe",
+        "roa",
+        "debt_to_equity"
+      ],
+      "behavioral": [
+        "purchase_volume",
+        "sales_volume",
+        "return_rate",
+        "abnormal_transactions",
+        "payment_delay_rate",
+        "supplier_concentration",
+        "customer_concentration"
+      ],
+      "supply_chain": [
+        "upstream_partners_count",
+        "downstream_partners_count",
+        "avg_transaction_amount",
+        "payment_cycle_days",
+        "supply_chain_stability"
+      ],
+      "macro": [
+        "industry_growth_rate",
+        "gdp_growth",
+        "inflation_rate",
+        "interest_rate",
+        "industry_avg_profit_margin"
+      ]
+    },
+    "preprocessing": {
+      "normalization": "minmax",
+      "missing_value_strategy": "forward_fill",
+      "outlier_handling": "clip",
+      "outlier_threshold": [0.01, 0.99]
+    }
+  },
+  "prediction": {
+    "risk_thresholds": {
+      "low": 0.3,
+      "medium": 0.6,
+      "high": 0.8
+    },
+    "output_format": {
+      "risk_score": true,
+      "risk_level": true,
+      "confidence": true,
+      "feature_importance": true
+    }
+  },
+  "explainability": {
+    "methods": ["integrated_gradients", "attention_weights"],
+    "top_features": 10,
+    "time_steps_analysis": true
+  }
+}

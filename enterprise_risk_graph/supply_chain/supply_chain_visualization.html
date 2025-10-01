@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>供应链风险监控 - Supply Chain Risk Monitor</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .main-container {
+            display: flex;
+            height: calc(100vh - 80px);
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tab-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .tab-content {
+            padding: 1.5rem;
+            min-height: 500px;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .control-group h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .risk-indicator {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .risk-low {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .risk-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .risk-high {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .risk-critical {
+            background: #dc3545;
+            color: white;
+        }
+
+        .supplier-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .supplier-item {
+            padding: 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            background: white;
+        }
+
+        .supplier-name {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .supplier-details {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 0.5rem;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 20px;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-green {
+            background: linear-gradient(90deg, #28a745, #20c997);
+        }
+
+        .progress-yellow {
+            background: linear-gradient(90deg, #ffc107, #fd7e14);
+        }
+
+        .progress-red {
+            background: linear-gradient(90deg, #dc3545, #e83e8c);
+        }
+
+        .scenario-results {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.75rem;
+            top: 0.5rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #667eea;
+        }
+
+        .recommendation-item {
+            padding: 1rem;
+            background: white;
+            border-left: 4px solid #667eea;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .carbon-chart {
+            display: flex;
+            align-items: end;
+            gap: 1rem;
+            height: 200px;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .carbon-bar {
+            flex: 1;
+            background: linear-gradient(to top, #dc3545, #ffc107);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            min-height: 20px;
+        }
+
+        .carbon-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        #supply-chain-network {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>
+            🔗 供应链风险监控系统
+            <span style="font-size: 0.6em; color: #666;">Supply Chain Risk Monitor</span>
+        </h1>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="control-group">
+                <h3>🏭 企业选择</h3>
+                <div class="form-group">
+                    <label>目标企业:</label>
+                    <select id="centerEnterprise" class="form-control">
+                        <option value="enterprise_001">科技制造有限公司</option>
+                        <option value="enterprise_002">新能源汽车集团</option>
+                        <option value="enterprise_003">电子产品制造商</option>
+                    </select>
+                </div>
+                <button id="loadSupplyChain" class="btn btn-primary" style="width: 100%;">
+                    加载供应链
+                </button>
+            </div>
+
+            <div class="control-group">
+                <h3>📊 分析控制</h3>
+                <button id="analyzeConcentration" class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem;">
+                    集中度分析
+                </button>
+                <button id="analyzeResilience" class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem;">
+                    韧性评估
+                </button>
+                <button id="identifyCritical" class="btn btn-warning" style="width: 100%; margin-bottom: 0.5rem;">
+                    关键供应商
+                </button>
+                <button id="carbonFootprint" class="btn btn-secondary" style="width: 100%;">
+                    碳足迹分析
+                </button>
+            </div>
+
+            <div class="control-group">
+                <h3>⚠️ 情景模拟</h3>
+                <div class="form-group">
+                    <label>中断类型:</label>
+                    <select id="disruptionType" class="form-control">
+                        <option value="supplier_financial">供应商财务危机</option>
+                        <option value="natural_disaster">自然灾害</option>
+                        <option value="logistics_disruption">物流中断</option>
+                        <option value="geopolitical">地缘政治风险</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>影响程度:</label>
+                    <select id="severity" class="form-control">
+                        <option value="low">轻微</option>
+                        <option value="medium">中等</option>
+                        <option value="high">严重</option>
+                        <option value="critical">极严重</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>持续天数:</label>
+                    <input type="number" id="duration" class="form-control" value="7" min="1" max="90">
+                </div>
+                <button id="runSimulation" class="btn btn-danger" style="width: 100%;">
+                    运行模拟
+                </button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-button active" data-tab="network">供应网络</button>
+                    <button class="tab-button" data-tab="concentration">集中度风险</button>
+                    <button class="tab-button" data-tab="resilience">韧性分析</button>
+                    <button class="tab-button" data-tab="critical">关键供应商</button>
+                    <button class="tab-button" data-tab="simulation">情景模拟</button>
+                    <button class="tab-button" data-tab="carbon">碳足迹</button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- 供应网络标签页 -->
+                    <div id="network" class="tab-pane active">
+                        <h3>🔗 供应链网络图谱</h3>
+                        <div id="supply-chain-network"></div>
+                        <div class="metrics-grid" style="margin-top: 1rem;">
+                            <div class="metric-card">
+                                <div class="metric-value" id="totalSuppliers">0</div>
+                                <div class="metric-label">总供应商数</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="networkDepth">0</div>
+                                <div class="metric-label">网络深度</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="visibilityScore">0%</div>
+                                <div class="metric-label">可视性评分</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 集中度风险标签页 -->
+                    <div id="concentration" class="tab-pane">
+                        <h3>📈 供应商集中度风险分析</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-value" id="hhiIndex">0</div>
+                                <div class="metric-label">HHI指数</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="top5Concentration">0%</div>
+                                <div class="metric-label">前5大集中度</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="singleSourceCount">0</div>
+                                <div class="metric-label">单一供应源</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h4>供应商分布</h4>
+                            <div id="concentrationChart"></div>
+                        </div>
+
+                        <div id="concentrationRecommendations" class="recommendation-item" style="display: none;">
+                            <h4>📋 改进建议</h4>
+                            <ul id="concentrationRecommendationsList"></ul>
+                        </div>
+                    </div>
+
+                    <!-- 韧性分析标签页 -->
+                    <div id="resilience" class="tab-pane">
+                        <h3>🛡️ 供应链韧性评估</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-value" id="resilienceScore">0</div>
+                                <div class="metric-label">综合韧性评分</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="redundancyScore">0</div>
+                                <div class="metric-label">冗余性</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="diversityScore">0</div>
+                                <div class="metric-label">多样性</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="adaptabilityScore">0</div>
+                                <div class="metric-label">适应性</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h4>韧性维度分析</h4>
+                            <div id="resilienceRadar"></div>
+                        </div>
+
+                        <div id="resilienceWeakPoints" style="display: none;">
+                            <h4>⚠️ 薄弱环节</h4>
+                            <ul id="weakPointsList"></ul>
+                        </div>
+
+                        <div id="resilienceImprovements" style="display: none;">
+                            <h4>💡 改进建议</h4>
+                            <ul id="improvementsList"></ul>
+                        </div>
+                    </div>
+
+                    <!-- 关键供应商标签页 -->
+                    <div id="critical" class="tab-pane">
+                        <h3>🎯 关键供应商识别</h3>
+                        <div id="criticalSuppliersList" class="supplier-list"></div>
+                    </div>
+
+                    <!-- 情景模拟标签页 -->
+                    <div id="simulation" class="tab-pane">
+                        <h3>🎮 供应链中断情景模拟</h3>
+                        <div id="simulationResults" class="scenario-results" style="display: none;">
+                            <h4>模拟结果</h4>
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-value" id="impactedSuppliers">0</div>
+                                    <div class="metric-label">受影响供应商</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value" id="capacityLoss">0%</div>
+                                    <div class="metric-label">产能损失</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value" id="recoveryDays">0</div>
+                                    <div class="metric-label">预计恢复天数</div>
+                                </div>
+                            </div>
+
+                            <div class="chart-container">
+                                <h4>级联效应时间线</h4>
+                                <div id="cascadeTimeline" class="timeline"></div>
+                            </div>
+
+                            <div class="chart-container">
+                                <h4>恢复时间线</h4>
+                                <div id="recoveryTimeline" class="timeline"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 碳足迹标签页 -->
+                    <div id="carbon" class="tab-pane">
+                        <h3>🌱 供应链碳足迹分析</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-value" id="totalEmissions">0</div>
+                                <div class="metric-label">总排放量 (kg CO₂)</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="highEmissionRoutes">0</div>
+                                <div class="metric-label">高排放路线</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h4>运输方式排放分布</h4>
+                            <div id="carbonChart" class="carbon-chart"></div>
+                        </div>
+
+                        <div id="carbonRecommendations" style="display: none;">
+                            <h4>🌿 减排建议</h4>
+                            <ul id="carbonRecommendationsList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class SupplyChainMonitor {
+            constructor() {
+                this.currentEnterprise = 'enterprise_001';
+                this.networkData = null;
+                this.svg = null;
+                this.tooltip = null;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.createTooltip();
+                this.initializeNetwork();
+                this.loadInitialData();
+            }
+
+            setupEventListeners() {
+                // 标签页切换
+                document.querySelectorAll('.tab-button').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        this.switchTab(e.target.dataset.tab);
+                    });
+                });
+
+                // 控制按钮
+                document.getElementById('loadSupplyChain').addEventListener('click', () => {
+                    this.loadSupplyChain();
+                });
+
+                document.getElementById('analyzeConcentration').addEventListener('click', () => {
+                    this.analyzeConcentration();
+                });
+
+                document.getElementById('analyzeResilience').addEventListener('click', () => {
+                    this.analyzeResilience();
+                });
+
+                document.getElementById('identifyCritical').addEventListener('click', () => {
+                    this.identifyCriticalSuppliers();
+                });
+
+                document.getElementById('carbonFootprint').addEventListener('click', () => {
+                    this.analyzeCarbonFootprint();
+                });
+
+                document.getElementById('runSimulation').addEventListener('click', () => {
+                    this.runDisruptionSimulation();
+                });
+
+                // 企业选择
+                document.getElementById('centerEnterprise').addEventListener('change', (e) => {
+                    this.currentEnterprise = e.target.value;
+                });
+            }
+
+            switchTab(tabName) {
+                // 切换标签按钮状态
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+                // 切换内容面板
+                document.querySelectorAll('.tab-pane').forEach(pane => {
+                    pane.classList.remove('active');
+                });
+                document.getElementById(tabName).classList.add('active');
+
+                // 特殊处理网络图谱
+                if (tabName === 'network' && this.networkData) {
+                    setTimeout(() => this.updateNetworkVisualization(), 100);
+                }
+            }
+
+            createTooltip() {
+                this.tooltip = d3.select('body')
+                    .append('div')
+                    .attr('class', 'tooltip')
+                    .style('opacity', 0);
+            }
+
+            initializeNetwork() {
+                const container = document.getElementById('supply-chain-network');
+                const width = container.clientWidth;
+                const height = 500;
+
+                this.svg = d3.select('#supply-chain-network')
+                    .append('svg')
+                    .attr('width', width)
+                    .attr('height', height);
+
+                // 添加缩放功能
+                const zoom = d3.zoom()
+                    .scaleExtent([0.1, 4])
+                    .on('zoom', (event) => {
+                        this.svg.select('g').attr('transform', event.transform);
+                    });
+
+                this.svg.call(zoom);
+                this.svg.append('g');
+            }
+
+            loadInitialData() {
+                this.loadSupplyChain();
+            }
+
+            loadSupplyChain() {
+                this.showLoading('正在加载供应链网络...');
+                
+                // 模拟加载延迟
+                setTimeout(() => {
+                    this.networkData = this.generateMockNetworkData();
+                    this.updateNetworkVisualization();
+                    this.updateNetworkMetrics();
+                    this.hideLoading();
+                }, 1500);
+            }
+
+            generateMockNetworkData() {
+                const nodes = [
+                    {id: 'center', name: '核心企业', type: 'center', tier: 0, risk: 'medium'},
+                    {id: 'supplier_1', name: '一级供应商A', type: 'tier1', tier: 1, risk: 'low'},
+                    {id: 'supplier_2', name: '一级供应商B', type: 'tier1', tier: 1, risk: 'high'},
+                    {id: 'supplier_3', name: '一级供应商C', type: 'tier1', tier: 1, risk: 'medium'},
+                    {id: 'supplier_4', name: '二级供应商A', type: 'tier2', tier: 2, risk: 'low'},
+                    {id: 'supplier_5', name: '二级供应商B', type: 'tier2', tier: 2, risk: 'critical'},
+                    {id: 'supplier_6', name: '二级供应商C', type: 'tier2', tier: 2, risk: 'medium'},
+                    {id: 'supplier_7', name: '三级供应商A', type: 'tier3', tier: 3, risk: 'low'},
+                    {id: 'supplier_8', name: '三级供应商B', type: 'tier3', tier: 3, risk: 'medium'}
+                ];
+
+                const links = [
+                    {source: 'supplier_1', target: 'center', value: 30},
+                    {source: 'supplier_2', target: 'center', value: 45},
+                    {source: 'supplier_3', target: 'center', value: 25},
+                    {source: 'supplier_4', target: 'supplier_1', value: 60},
+                    {source: 'supplier_5', target: 'supplier_2', value: 80},
+                    {source: 'supplier_6', target: 'supplier_3', value: 40},
+                    {source: 'supplier_7', target: 'supplier_4', value: 50},
+                    {source: 'supplier_8', target: 'supplier_5', value: 70}
+                ];
+
+                return {nodes, links};
+            }
+
+            updateNetworkVisualization() {
+                if (!this.networkData) return;
+
+                const width = 800;
+                const height = 500;
+
+                // 清除现有内容
+                this.svg.select('g').selectAll('*').remove();
+
+                const g = this.svg.select('g');
+
+                // 创建力导向布局
+                const simulation = d3.forceSimulation(this.networkData.nodes)
+                    .force('link', d3.forceLink(this.networkData.links).id(d => d.id).distance(100))
+                    .force('charge', d3.forceManyBody().strength(-300))
+                    .force('center', d3.forceCenter(width / 2, height / 2));
+
+                // 绘制连线
+                const link = g.append('g')
+                    .attr('class', 'links')
+                    .selectAll('line')
+                    .data(this.networkData.links)
+                    .enter().append('line')
+                    .attr('stroke', '#999')
+                    .attr('stroke-opacity', 0.6)
+                    .attr('stroke-width', d => Math.sqrt(d.value / 10));
+
+                // 绘制节点
+                const node = g.append('g')
+                    .attr('class', 'nodes')
+                    .selectAll('circle')
+                    .data(this.networkData.nodes)
+                    .enter().append('circle')
+                    .attr('r', d => d.type === 'center' ? 25 : 15)
+                    .attr('fill', d => this.getNodeColor(d))
+                    .attr('stroke', '#fff')
+                    .attr('stroke-width', 2)
+                    .on('mouseover', (event, d) => {
+                        this.showTooltip(event, d);
+                    })
+                    .on('mouseout', () => {
+                        this.hideTooltip();
+                    })
+                    .call(d3.drag()
+                        .on('start', dragstarted)
+                        .on('drag', dragged)
+                        .on('end', dragended));
+
+                // 添加标签
+                const labels = g.append('g')
+                    .attr('class', 'labels')
+                    .selectAll('text')
+                    .data(this.networkData.nodes)
+                    .enter().append('text')
+                    .text(d => d.name)
+                    .attr('font-size', '10px')
+                    .attr('text-anchor', 'middle')
+                    .attr('dy', '.35em');
+
+                // 更新位置
+                simulation.on('tick', () => {
+                    link
+                        .attr('x1', d => d.source.x)
+                        .attr('y1', d => d.source.y)
+                        .attr('x2', d => d.target.x)
+                        .attr('y2', d => d.target.y);
+
+                    node
+                        .attr('cx', d => d.x)
+                        .attr('cy', d => d.y);
+
+                    labels
+                        .attr('x', d => d.x)
+                        .attr('y', d => d.y + (d.type === 'center' ? 35 : 25));
+                });
+
+                function dragstarted(event, d) {
+                    if (!event.active) simulation.alphaTarget(0.3).restart();
+                    d.fx = d.x;
+                    d.fy = d.y;
+                }
+
+                function dragged(event, d) {
+                    d.fx = event.x;
+                    d.fy = event.y;
+                }
+
+                function dragended(event, d) {
+                    if (!event.active) simulation.alphaTarget(0);
+                    d.fx = null;
+                    d.fy = null;
+                }
+            }
+
+            getNodeColor(node) {
+                const colors = {
+                    center: '#667eea',
+                    tier1: '#764ba2',
+                    tier2: '#f093fb',
+                    tier3: '#f5f7fa'
+                };
+
+                const riskColors = {
+                    low: '#28a745',
+                    medium: '#ffc107',
+                    high: '#fd7e14',
+                    critical: '#dc3545'
+                };
+
+                // 根据风险等级调整颜色
+                if (node.type !== 'center') {
+                    return riskColors[node.risk] || colors[node.type];
+                }
+
+                return colors[node.type];
+            }
+
+            showTooltip(event, data) {
+                this.tooltip.transition()
+                    .duration(200)
+                    .style('opacity', .9);
+                this.tooltip.html(`
+                    <strong>${data.name}</strong><br/>
+                    层级: ${data.tier === 0 ? '核心企业' : `第${data.tier}级`}<br/>
+                    风险等级: ${data.risk}
+                `)
+                    .style('left', (event.pageX + 10) + 'px')
+                    .style('top', (event.pageY - 28) + 'px');
+            }
+
+            hideTooltip() {
+                this.tooltip.transition()
+                    .duration(500)
+                    .style('opacity', 0);
+            }
+
+            updateNetworkMetrics() {
+                document.getElementById('totalSuppliers').textContent = '12';
+                document.getElementById('networkDepth').textContent = '3';
+                document.getElementById('visibilityScore').textContent = '78%';
+            }
+
+            analyzeConcentration() {
+                this.showLoading('正在分析供应商集中度...');
+                
+                setTimeout(() => {
+                    // 模拟分析结果
+                    const results = {
+                        hhi: 2350,
+                        top5: 72,
+                        singleSource: 2,
+                        recommendations: [
+                            '立即启动供应商多元化计划',
+                            'HHI指数过高，需要分散供应商采购比例',
+                            '前5大供应商集中度过高，增加中小供应商采购',
+                            '发现2个单一供应源依赖，需要紧急建立备选方案'
+                        ]
+                    };
+
+                    document.getElementById('hhiIndex').textContent = results.hhi;
+                    document.getElementById('top5Concentration').textContent = results.top5 + '%';
+                    document.getElementById('singleSourceCount').textContent = results.singleSource;
+
+                    // 显示建议
+                    const recommendations = document.getElementById('concentrationRecommendations');
+                    const list = document.getElementById('concentrationRecommendationsList');
+                    list.innerHTML = '';
+                    results.recommendations.forEach(rec => {
+                        const li = document.createElement('li');
+                        li.textContent = rec;
+                        list.appendChild(li);
+                    });
+                    recommendations.style.display = 'block';
+
+                    this.switchTab('concentration');
+                    this.hideLoading();
+                }, 1000);
+            }
+
+            analyzeResilience() {
+                this.showLoading('正在评估供应链韧性...');
+                
+                setTimeout(() => {
+                    const results = {
+                        overall: 68,
+                        redundancy: 75,
+                        diversity: 60,
+                        adaptability: 72,
+                        robustness: 65,
+                        weakPoints: [
+                            'diversity_score: 60.0分 - 需要重点改进'
+                        ],
+                        improvements: [
+                            '拓展供应商地理分布，降低区域集中风险',
+                            '加强供应商财务健康度监控'
+                        ]
+                    };
+
+                    document.getElementById('resilienceScore').textContent = results.overall;
+                    document.getElementById('redundancyScore').textContent = results.redundancy;
+                    document.getElementById('diversityScore').textContent = results.diversity;
+                    document.getElementById('adaptabilityScore').textContent = results.adaptability;
+
+                    // 显示薄弱环节
+                    const weakPoints = document.getElementById('resilienceWeakPoints');
+                    const weakList = document.getElementById('weakPointsList');
+                    weakList.innerHTML = '';
+                    results.weakPoints.forEach(point => {
+                        const li = document.createElement('li');
+                        li.textContent = point;
+                        weakList.appendChild(li);
+                    });
+                    weakPoints.style.display = 'block';
+
+                    // 显示改进建议
+                    const improvements = document.getElementById('resilienceImprovements');
+                    const improvementsList = document.getElementById('improvementsList');
+                    improvementsList.innerHTML = '';
+                    results.improvements.forEach(improvement => {
+                        const li = document.createElement('li');
+                        li.textContent = improvement;
+                        improvementsList.appendChild(li);
+                    });
+                    improvements.style.display = 'block';
+
+                    this.switchTab('resilience');
+                    this.hideLoading();
+                }, 1200);
+            }
+
+            identifyCriticalSuppliers() {
+                this.showLoading('正在识别关键供应商...');
+                
+                setTimeout(() => {
+                    const criticalSuppliers = [
+                        {
+                            name: '战略供应商A',
+                            criticality: 0.85,
+                            factors: ['供应量占比过高', '缺乏备用供应商'],
+                            actions: ['立即寻找并认证备用供应商', '逐步降低对该供应商的依赖度']
+                        },
+                        {
+                            name: '核心供应商B',
+                            criticality: 0.72,
+                            factors: ['质量稳定性风险', '交货周期较长'],
+                            actions: ['加强供应商财务监控', '建立供应商风险预警机制']
+                        }
+                    ];
+
+                    const container = document.getElementById('criticalSuppliersList');
+                    container.innerHTML = '';
+
+                    criticalSuppliers.forEach(supplier => {
+                        const item = document.createElement('div');
+                        item.className = 'supplier-item';
+                        item.innerHTML = `
+                            <div class="supplier-name">${supplier.name}</div>
+                            <div class="supplier-details">
+                                <span class="risk-indicator risk-${supplier.criticality > 0.8 ? 'critical' : 'high'}">
+                                    临界性: ${(supplier.criticality * 100).toFixed(0)}%
+                                </span>
+                                <br/>
+                                <strong>关键因素:</strong> ${supplier.factors.join(', ')}<br/>
+                                <strong>建议行动:</strong> ${supplier.actions.join('; ')}
+                            </div>
+                        `;
+                        container.appendChild(item);
+                    });
+
+                    this.switchTab('critical');
+                    this.hideLoading();
+                }, 1000);
+            }
+
+            runDisruptionSimulation() {
+                this.showLoading('正在运行中断模拟...');
+                
+                setTimeout(() => {
+                    const type = document.getElementById('disruptionType').value;
+                    const severity = document.getElementById('severity').value;
+                    const duration = parseInt(document.getElementById('duration').value);
+
+                    const results = {
+                        impacted: 3,
+                        capacityLoss: 25,
+                        recoveryDays: duration + 7,
+                        cascadeEffects: [
+                            {day: 1, effect: '立即短缺', description: '第1天：immediate_shortage影响'},
+                            {day: 3, effect: '生产放缓', description: '第3天：production_slowdown影响'},
+                            {day: 7, effect: '客户服务下降', description: '第7天：customer_service_degradation影响'}
+                        ],
+                        recoveryPhases: [
+                            {phase: '应急响应', days: 1, activities: ['启动应急计划', '联系备用供应商']},
+                            {phase: '临时替代', days: Math.floor(results.recoveryDays / 3), activities: ['激活备用供应', '调整生产计划']},
+                            {phase: '全面恢复', days: Math.floor(results.recoveryDays * 2 / 3), activities: ['恢复正常供应', '评估改进']}
+                        ]
+                    };
+
+                    document.getElementById('impactedSuppliers').textContent = results.impacted;
+                    document.getElementById('capacityLoss').textContent = results.capacityLoss + '%';
+                    document.getElementById('recoveryDays').textContent = results.recoveryDays;
+
+                    // 级联效应时间线
+                    const cascadeContainer = document.getElementById('cascadeTimeline');
+                    cascadeContainer.innerHTML = '';
+                    results.cascadeEffects.forEach(effect => {
+                        const item = document.createElement('div');
+                        item.className = 'timeline-item';
+                        item.innerHTML = `
+                            <strong>第${effect.day}天</strong><br/>
+                            ${effect.effect}: ${effect.description}
+                        `;
+                        cascadeContainer.appendChild(item);
+                    });
+
+                    // 恢复时间线
+                    const recoveryContainer = document.getElementById('recoveryTimeline');
+                    recoveryContainer.innerHTML = '';
+                    results.recoveryPhases.forEach(phase => {
+                        const item = document.createElement('div');
+                        item.className = 'timeline-item';
+                        item.innerHTML = `
+                            <strong>${phase.phase}</strong> (${phase.days}天)<br/>
+                            活动: ${phase.activities.join(', ')}
+                        `;
+                        recoveryContainer.appendChild(item);
+                    });
+
+                    document.getElementById('simulationResults').style.display = 'block';
+                    this.switchTab('simulation');
+                    this.hideLoading();
+                }, 1500);
+            }
+
+            analyzeCarbonFootprint() {
+                this.showLoading('正在分析碳足迹...');
+                
+                setTimeout(() => {
+                    const emissions = {
+                        total: 1250.5,
+                        byMode: {
+                            '陆运': 420.2,
+                            '海运': 180.8,
+                            '空运': 580.1,
+                            '铁路': 69.4
+                        },
+                        highEmissionRoutes: 2,
+                        recommendations: [
+                            '减少空运比例，优先使用海运或铁路运输',
+                            '优化高排放运输路线，考虑就近采购',
+                            '选择具有碳中和承诺的物流供应商',
+                            '推广使用电动货车和清洁能源'
+                        ]
+                    };
+
+                    document.getElementById('totalEmissions').textContent = emissions.total;
+                    document.getElementById('highEmissionRoutes').textContent = emissions.highEmissionRoutes;
+
+                    // 绘制碳排放图表
+                    const chartContainer = document.getElementById('carbonChart');
+                    chartContainer.innerHTML = '';
+                    
+                    const maxEmission = Math.max(...Object.values(emissions.byMode));
+                    
+                    Object.entries(emissions.byMode).forEach(([mode, value]) => {
+                        const bar = document.createElement('div');
+                        bar.className = 'carbon-bar';
+                        bar.style.height = `${(value / maxEmission) * 160}px`;
+                        
+                        const label = document.createElement('div');
+                        label.className = 'carbon-label';
+                        label.textContent = `${mode}\n${value}kg`;
+                        
+                        bar.appendChild(label);
+                        chartContainer.appendChild(bar);
+                    });
+
+                    // 显示减排建议
+                    const recommendations = document.getElementById('carbonRecommendations');
+                    const list = document.getElementById('carbonRecommendationsList');
+                    list.innerHTML = '';
+                    emissions.recommendations.forEach(rec => {
+                        const li = document.createElement('li');
+                        li.textContent = rec;
+                        list.appendChild(li);
+                    });
+                    recommendations.style.display = 'block';
+
+                    this.switchTab('carbon');
+                    this.hideLoading();
+                }, 1200);
+            }
+
+            showLoading(message) {
+                const loading = document.createElement('div');
+                loading.className = 'loading';
+                loading.id = 'loadingIndicator';
+                loading.innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="margin-bottom: 1rem;">⏳</div>
+                        <div>${message}</div>
+                    </div>
+                `;
+                
+                // 添加到当前活动的标签页
+                const activePane = document.querySelector('.tab-pane.active');
+                if (activePane) {
+                    activePane.appendChild(loading);
+                }
+            }
+
+            hideLoading() {
+                const loading = document.getElementById('loadingIndicator');
+                if (loading) {
+                    loading.remove();
+                }
+            }
+        }
+
+        // 初始化系统
+        document.addEventListener('DOMContentLoaded', () => {
+            new SupplyChainMonitor();
+        });
+    </script>
+</body>
+</html>

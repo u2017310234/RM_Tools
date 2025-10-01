@@ -1,0 +1,47 @@
+{
+  "reuters_finance": {
+    "type": "rss",
+    "name": "Reuters Finance",
+    "rss_url": "https://feeds.reuters.com/reuters/businessNews",
+    "enabled": true,
+    "max_items": 20,
+    "keywords": ["sanctions", "compliance", "OFAC", "embargo", "financial crime"],
+    "language": "en"
+  },
+  "bloomberg_politics": {
+    "type": "rss", 
+    "name": "Bloomberg Politics",
+    "rss_url": "https://feeds.bloomberg.com/politics/news.rss",
+    "enabled": true,
+    "max_items": 20,
+    "keywords": ["sanctions", "trade war", "economic measures", "compliance"],
+    "language": "en"
+  },
+  "reuters_world": {
+    "type": "rss",
+    "name": "Reuters World News", 
+    "rss_url": "https://feeds.reuters.com/Reuters/worldNews",
+    "enabled": true,
+    "max_items": 20,
+    "keywords": ["sanctions", "OFAC", "economic sanctions", "trade restrictions"],
+    "language": "en"
+  },
+  "ft_world": {
+    "type": "rss",
+    "name": "Financial Times World",
+    "rss_url": "https://www.ft.com/rss/world", 
+    "enabled": true,
+    "max_items": 20,
+    "keywords": ["sanctions", "compliance", "OFAC", "financial regulations"],
+    "language": "en"
+  },
+  "treasury_gov": {
+    "type": "rss",
+    "name": "US Treasury News",
+    "rss_url": "https://home.treasury.gov/system/files/131/rss.xml",
+    "enabled": true,
+    "max_items": 10,
+    "keywords": ["OFAC", "sanctions", "enforcement", "compliance", "Treasury"],
+    "language": "en"
+  }
+}

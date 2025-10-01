@@ -1,0 +1,169 @@
+{
+  "rss_sources": [
+    {
+      "name": "新浪财经",
+      "url": "http://rss.sina.com.cn/roll/finance/hot_roll.xml",
+      "category": "finance",
+      "enabled": true,
+      "update_interval": 1800,
+      "timeout": 30
+    },
+    {
+      "name": "人民网财经",
+      "url": "http://www.people.com.cn/rss/finance.xml",
+      "category": "finance",
+      "enabled": true,
+      "update_interval": 1800,
+      "timeout": 30
+    },
+    {
+      "name": "央视新闻",
+      "url": "http://news.cctv.com/rss/china.xml",
+      "category": "news",
+      "enabled": true,
+      "update_interval": 1200,
+      "timeout": 30
+    },
+    {
+      "name": "财新网",
+      "url": "http://www.caixin.com/rss/all.xml",
+      "category": "finance",
+      "enabled": true,
+      "update_interval": 1800,
+      "timeout": 30
+    }
+  ],
+  "news_websites": [
+    {
+      "name": "财经网",
+      "base_url": "http://www.caijing.com.cn",
+      "list_selector": ".news-list a",
+      "title_selector": "h1",
+      "content_selector": ".article-content",
+      "category": "finance",
+      "enabled": true,
+      "max_articles": 20
+    },
+    {
+      "name": "21世纪经济报道",
+      "base_url": "http://www.21jingji.com",
+      "list_selector": ".list-item a",
+      "title_selector": ".article-title",
+      "content_selector": ".article-body",
+      "category": "finance",
+      "enabled": true,
+      "max_articles": 15
+    },
+    {
+      "name": "第一财经",
+      "base_url": "https://www.yicai.com",
+      "list_selector": ".news-item a",
+      "title_selector": "h1",
+      "content_selector": ".article-content",
+      "category": "finance",
+      "enabled": true,
+      "max_articles": 15
+    }
+  ],
+  "social_media": [
+    {
+      "platform": "weibo",
+      "api_endpoint": "/api/weibo/search",
+      "auth_required": true,
+      "enabled": false,
+      "keywords": ["财经", "股市", "投资", "风险"],
+      "max_posts": 100,
+      "update_interval": 600
+    },
+    {
+      "platform": "wechat",
+      "api_endpoint": "/api/wechat/articles",
+      "auth_required": true,
+      "enabled": false,
+      "accounts": ["财经杂志", "第一财经", "华尔街见闻"],
+      "max_articles": 50,
+      "update_interval": 1800
+    },
+    {
+      "platform": "twitter",
+      "api_endpoint": "/api/twitter/search",
+      "auth_required": true,
+      "enabled": false,
+      "keywords": ["finance", "stock", "market", "risk"],
+      "max_tweets": 200,
+      "update_interval": 300
+    }
+  ],
+  "government_sources": [
+    {
+      "name": "上海证券交易所",
+      "url": "http://www.sse.com.cn/disclosure/listedinfo/announcement/",
+      "category": "announcement",
+      "enabled": true,
+      "document_types": ["监管函", "公告", "停牌"],
+      "update_interval": 1200
+    },
+    {
+      "name": "深圳证券交易所",
+      "url": "http://www.szse.cn/disclosure/listed/fixed/index.html",
+      "category": "announcement",
+      "enabled": true,
+      "document_types": ["监管函", "公告", "停牌"],
+      "update_interval": 1200
+    },
+    {
+      "name": "中国证监会",
+      "url": "http://www.csrc.gov.cn/pub/newsite/zjhxwfb/",
+      "category": "regulation",
+      "enabled": true,
+      "document_types": ["行政处罚", "市场禁入", "监管措施"],
+      "update_interval": 3600
+    },
+    {
+      "name": "央行",
+      "url": "http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html",
+      "category": "monetary_policy",
+      "enabled": true,
+      "document_types": ["货币政策", "金融稳定", "监管政策"],
+      "update_interval": 3600
+    }
+  ],
+  "api_sources": [
+    {
+      "name": "金融界API",
+      "url": "https://api.jrj.com.cn/v1/news",
+      "auth_type": "api_key",
+      "api_key": "",
+      "enabled": false,
+      "category": "finance",
+      "max_results": 100,
+      "update_interval": 1800
+    },
+    {
+      "name": "东方财富API",
+      "url": "https://api.eastmoney.com/v1/news",
+      "auth_type": "api_key",
+      "api_key": "",
+      "enabled": false,
+      "category": "finance",
+      "max_results": 100,
+      "update_interval": 1800
+    }
+  ],
+  "collection_settings": {
+    "concurrent_requests": 5,
+    "request_timeout": 30,
+    "retry_count": 3,
+    "retry_delay": 5,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "content_encoding": "utf-8",
+    "max_content_length": 1048576,
+    "deduplication_enabled": true,
+    "content_filtering": {
+      "min_content_length": 100,
+      "max_content_length": 50000,
+      "exclude_keywords": ["广告", "推广", "营销"],
+      "language": "zh-CN"
+    }
+  }
+}

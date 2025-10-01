@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业风险预测仪表板</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .controls {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9em;
+        }
+
+        .control-group select,
+        .control-group input {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 0.9em;
+            background: white;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .summary-card .label {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .risk-low { color: #28a745; }
+        .risk-medium { color: #ffc107; }
+        .risk-high { color: #fd7e14; }
+        .risk-critical { color: #dc3545; }
+
+        .charts-container {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+        }
+
+        .chart-card h3 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .chart {
+            width: 100%;
+            height: 400px;
+        }
+
+        .risk-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .risk-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            transition: background-color 0.3s ease;
+        }
+
+        .risk-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .risk-item:last-child {
+            border-bottom: none;
+        }
+
+        .company-info {
+            flex: 1;
+        }
+
+        .company-name {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .company-score {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .risk-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-low { background: #d4edda; color: #155724; }
+        .badge-medium { background: #fff3cd; color: #856404; }
+        .badge-high { background: #f8d7da; color: #721c24; }
+        .badge-critical { background: #f5c6cb; color: #491217; }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #6c757d;
+        }
+
+        .loading .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #667eea;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 15px;
+            margin: 20px 30px;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-cards {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>🏢 企业风险预测仪表板</h1>
+            <p>基于LSTM深度学习的智能风险预警系统</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="timeRange">时间范围</label>
+                <select id="timeRange">
+                    <option value="1m">近1个月</option>
+                    <option value="3m" selected>近3个月</option>
+                    <option value="6m">近6个月</option>
+                    <option value="1y">近1年</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="riskLevel">风险等级筛选</label>
+                <select id="riskLevel">
+                    <option value="all" selected>全部</option>
+                    <option value="low">低风险</option>
+                    <option value="medium">中风险</option>
+                    <option value="high">高风险</option>
+                    <option value="critical">极高风险</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="companyFilter">企业筛选</label>
+                <input type="text" id="companyFilter" placeholder="输入企业ID或名称">
+            </div>
+            <button class="btn" onclick="refreshData()">🔄 刷新数据</button>
+            <button class="btn" onclick="generateReport()">📊 生成报告</button>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>ℹ️ 系统状态:</strong> 风险预测模型运行正常，数据更新时间: <span id="lastUpdate">--</span>
+        </div>
+
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="icon">🏢</div>
+                <div class="value" id="totalCompanies">--</div>
+                <div class="label">监控企业总数</div>
+            </div>
+            <div class="summary-card">
+                <div class="icon risk-critical">⚠️</div>
+                <div class="value risk-critical" id="highRiskCount">--</div>
+                <div class="label">高风险企业</div>
+            </div>
+            <div class="summary-card">
+                <div class="icon risk-medium">📊</div>
+                <div class="value" id="avgRiskScore">--</div>
+                <div class="label">平均风险分数</div>
+            </div>
+            <div class="summary-card">
+                <div class="icon risk-low">✅</div>
+                <div class="value" id="predictionAccuracy">--</div>
+                <div class="label">预测准确率</div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3>📈 风险趋势分析</h3>
+                <div id="riskTrendChart" class="chart"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3>🎯 风险等级分布</h3>
+                <div id="riskDistributionChart" class="chart"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3>🔍 特征重要性分析</h3>
+                <div id="featureImportanceChart" class="chart"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3>⚠️ 高风险企业列表</h3>
+                <div id="highRiskList" class="risk-list"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3>🏭 行业风险分布</h3>
+                <div id="industryRiskChart" class="chart"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3>📉 预测准确性评估</h3>
+                <div id="accuracyChart" class="chart"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 示例数据
+        const sampleData = {
+            summary: {
+                totalCompanies: 150,
+                highRiskCount: 12,
+                avgRiskScore: 0.34,
+                predictionAccuracy: 0.87
+            },
+            riskTrend: {
+                dates: ['2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06'],
+                avgRisk: [0.32, 0.35, 0.31, 0.38, 0.36, 0.34],
+                highRiskCount: [8, 12, 7, 15, 13, 12]
+            },
+            riskDistribution: {
+                low: 89,
+                medium: 49,
+                high: 10,
+                critical: 2
+            },
+            featureImportance: [
+                { feature: '债务比率', importance: 0.23 },
+                { feature: '现金流', importance: 0.18 },
+                { feature: '流动比率', importance: 0.15 },
+                { feature: '收入增长率', importance: 0.12 },
+                { feature: '供应链稳定性', importance: 0.10 },
+                { feature: '异常交易次数', importance: 0.08 },
+                { feature: '付款延迟率', importance: 0.07 },
+                { feature: '行业增长率', importance: 0.07 }
+            ],
+            highRiskCompanies: [
+                { id: 'COMP_0023', name: '风险企业A', score: 0.85, level: 'critical' },
+                { id: 'COMP_0045', name: '风险企业B', score: 0.78, level: 'critical' },
+                { id: 'COMP_0067', name: '风险企业C', score: 0.72, level: 'high' },
+                { id: 'COMP_0089', name: '风险企业D', score: 0.69, level: 'high' },
+                { id: 'COMP_0112', name: '风险企业E', score: 0.65, level: 'high' }
+            ],
+            industryRisk: {
+                industries: ['制造业', '金融业', '零售业', '科技业', '能源业', '房地产'],
+                avgRisk: [0.42, 0.35, 0.38, 0.28, 0.45, 0.41]
+            }
+        };
+
+        // 初始化仪表板
+        function initDashboard() {
+            updateSummaryCards();
+            createRiskTrendChart();
+            createRiskDistributionChart();
+            createFeatureImportanceChart();
+            updateHighRiskList();
+            createIndustryRiskChart();
+            createAccuracyChart();
+            updateLastUpdate();
+        }
+
+        // 更新摘要卡片
+        function updateSummaryCards() {
+            document.getElementById('totalCompanies').textContent = sampleData.summary.totalCompanies;
+            document.getElementById('highRiskCount').textContent = sampleData.summary.highRiskCount;
+            document.getElementById('avgRiskScore').textContent = sampleData.summary.avgRiskScore.toFixed(3);
+            document.getElementById('predictionAccuracy').textContent = (sampleData.summary.predictionAccuracy * 100).toFixed(1) + '%';
+        }
+
+        // 创建风险趋势图
+        function createRiskTrendChart() {
+            const trace1 = {
+                x: sampleData.riskTrend.dates,
+                y: sampleData.riskTrend.avgRisk,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: '平均风险分数',
+                line: { color: '#667eea', width: 3 },
+                marker: { size: 8 }
+            };
+
+            const trace2 = {
+                x: sampleData.riskTrend.dates,
+                y: sampleData.riskTrend.highRiskCount,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: '高风险企业数量',
+                yaxis: 'y2',
+                line: { color: '#dc3545', width: 3 },
+                marker: { size: 8 }
+            };
+
+            const layout = {
+                title: '',
+                xaxis: { title: '时间' },
+                yaxis: { title: '平均风险分数', side: 'left' },
+                yaxis2: {
+                    title: '高风险企业数量',
+                    side: 'right',
+                    overlaying: 'y'
+                },
+                showlegend: true,
+                margin: { t: 30 }
+            };
+
+            Plotly.newPlot('riskTrendChart', [trace1, trace2], layout, {responsive: true});
+        }
+
+        // 创建风险分布图
+        function createRiskDistributionChart() {
+            const data = [{
+                values: [
+                    sampleData.riskDistribution.low,
+                    sampleData.riskDistribution.medium,
+                    sampleData.riskDistribution.high,
+                    sampleData.riskDistribution.critical
+                ],
+                labels: ['低风险', '中风险', '高风险', '极高风险'],
+                type: 'pie',
+                marker: {
+                    colors: ['#28a745', '#ffc107', '#fd7e14', '#dc3545']
+                },
+                textinfo: 'label+percent',
+                textposition: 'outside'
+            }];
+
+            const layout = {
+                title: '',
+                showlegend: true,
+                margin: { t: 30 }
+            };
+
+            Plotly.newPlot('riskDistributionChart', data, layout, {responsive: true});
+        }
+
+        // 创建特征重要性图
+        function createFeatureImportanceChart() {
+            const data = [{
+                x: sampleData.featureImportance.map(item => item.importance),
+                y: sampleData.featureImportance.map(item => item.feature),
+                type: 'bar',
+                orientation: 'h',
+                marker: {
+                    color: sampleData.featureImportance.map(item => item.importance),
+                    colorscale: 'Viridis'
+                }
+            }];
+
+            const layout = {
+                title: '',
+                xaxis: { title: '重要性分数' },
+                yaxis: { title: '特征' },
+                margin: { t: 30, l: 120 }
+            };
+
+            Plotly.newPlot('featureImportanceChart', data, layout, {responsive: true});
+        }
+
+        // 更新高风险企业列表
+        function updateHighRiskList() {
+            const listContainer = document.getElementById('highRiskList');
+            listContainer.innerHTML = '';
+
+            sampleData.highRiskCompanies.forEach(company => {
+                const item = document.createElement('div');
+                item.className = 'risk-item';
+                
+                const badgeClass = `badge-${company.level}`;
+                
+                item.innerHTML = `
+                    <div class="company-info">
+                        <div class="company-name">${company.id}</div>
+                        <div class="company-score">风险分数: ${company.score.toFixed(3)}</div>
+                    </div>
+                    <div class="risk-badge ${badgeClass}">${company.level}</div>
+                `;
+                
+                listContainer.appendChild(item);
+            });
+        }
+
+        // 创建行业风险分布图
+        function createIndustryRiskChart() {
+            const data = [{
+                x: sampleData.industryRisk.industries,
+                y: sampleData.industryRisk.avgRisk,
+                type: 'bar',
+                marker: {
+                    color: sampleData.industryRisk.avgRisk,
+                    colorscale: 'RdYlGn',
+                    reversescale: true
+                }
+            }];
+
+            const layout = {
+                title: '',
+                xaxis: { title: '行业' },
+                yaxis: { title: '平均风险分数' },
+                margin: { t: 30 }
+            };
+
+            Plotly.newPlot('industryRiskChart', data, layout, {responsive: true});
+        }
+
+        // 创建准确性评估图
+        function createAccuracyChart() {
+            const dates = ['2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06'];
+            const accuracy = [0.85, 0.87, 0.84, 0.89, 0.86, 0.87];
+
+            const data = [{
+                x: dates,
+                y: accuracy,
+                type: 'scatter',
+                mode: 'lines+markers',
+                fill: 'tozeroy',
+                fillcolor: 'rgba(102, 126, 234, 0.2)',
+                line: { color: '#667eea', width: 3 },
+                marker: { size: 8 }
+            }];
+
+            const layout = {
+                title: '',
+                xaxis: { title: '时间' },
+                yaxis: { title: '预测准确率', tickformat: '.1%' },
+                margin: { t: 30 }
+            };
+
+            Plotly.newPlot('accuracyChart', data, layout, {responsive: true});
+        }
+
+        // 刷新数据
+        function refreshData() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '🔄 刷新中...';
+            btn.disabled = true;
+
+            // 模拟数据刷新
+            setTimeout(() => {
+                // 添加一些随机变化
+                sampleData.summary.avgRiskScore += (Math.random() - 0.5) * 0.02;
+                sampleData.summary.highRiskCount += Math.floor((Math.random() - 0.5) * 3);
+                
+                updateSummaryCards();
+                updateLastUpdate();
+                
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        // 生成报告
+        function generateReport() {
+            alert('正在生成详细风险分析报告...\n\n报告将包含:\n- 企业风险评估详情\n- 风险趋势分析\n- 预警建议\n- 行业对比分析');
+        }
+
+        // 更新最后更新时间
+        function updateLastUpdate() {
+            const now = new Date();
+            document.getElementById('lastUpdate').textContent = now.toLocaleString('zh-CN');
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initDashboard();
+        });
+
+        // 响应式处理
+        window.addEventListener('resize', function() {
+            Plotly.Plots.resize('riskTrendChart');
+            Plotly.Plots.resize('riskDistributionChart');
+            Plotly.Plots.resize('featureImportanceChart');
+            Plotly.Plots.resize('industryRiskChart');
+            Plotly.Plots.resize('accuracyChart');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业关系图谱风险监控系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .control-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .visualization-area {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            min-height: 500px;
+        }
+
+        .section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #229954);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        #graph-container {
+            width: 100%;
+            height: 400px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .risk-level-high {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .risk-level-critical {
+            color: #8b0000;
+            font-weight: bold;
+        }
+
+        .risk-level-medium {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .risk-level-low {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .status-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #3498db;
+        }
+
+        .results-area {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .results-tabs {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+
+        .tab {
+            background: #ecf0f1;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            margin-right: 0.25rem;
+            transition: background 0.3s ease;
+        }
+
+        .tab.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 0 8px 8px 8px;
+            background: white;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .entity-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #3498db;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #7f8c8d;
+        }
+
+        .error {
+            background: #fadbd8;
+            border: 1px solid #e74c3c;
+            border-radius: 8px;
+            padding: 1rem;
+            color: #c0392b;
+            margin-bottom: 1rem;
+        }
+
+        .success {
+            background: #d5f4e6;
+            border: 1px solid #27ae60;
+            border-radius: 8px;
+            padding: 1rem;
+            color: #1e8449;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>企业关系图谱风险监控系统</h1>
+        <p>Enterprise Relationship Graph Risk Monitoring System</p>
+    </div>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- 控制面板 -->
+            <div class="control-panel">
+                <div class="section">
+                    <h3>🏢 实体查询</h3>
+                    <div class="input-group">
+                        <label for="entity-id">实体ID:</label>
+                        <input type="text" id="entity-id" placeholder="输入企业或个人ID">
+                    </div>
+                    <div class="input-group">
+                        <label for="query-depth">查询深度:</label>
+                        <select id="query-depth">
+                            <option value="1">1层</option>
+                            <option value="2" selected>2层</option>
+                            <option value="3">3层</option>
+                            <option value="4">4层</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="querySubgraph()">查询关系网络</button>
+                    <button class="btn btn-success" onclick="analyzeRisk()">风险分析</button>
+                </div>
+
+                <div class="section">
+                    <h3>📊 数据接入</h3>
+                    <div class="input-group">
+                        <label for="data-type">数据类型:</label>
+                        <select id="data-type">
+                            <option value="business_registration">工商注册</option>
+                            <option value="equity_structure">股权结构</option>
+                            <option value="judicial_data">司法数据</option>
+                            <option value="transaction_data">交易数据</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="data-input">数据内容 (JSON格式):</label>
+                        <textarea id="data-input" rows="4" placeholder='{"company_name": "示例公司", "unified_social_credit_code": "12345678"}'></textarea>
+                    </div>
+                    <button class="btn" onclick="ingestData()">数据接入</button>
+                    <button class="btn" onclick="loadSampleData()">加载示例数据</button>
+                </div>
+
+                <div class="section">
+                    <h3>📄 文档分析</h3>
+                    <div class="input-group">
+                        <label for="doc-type">文档类型:</label>
+                        <select id="doc-type">
+                            <option value="news">新闻文章</option>
+                            <option value="judicial">司法文书</option>
+                            <option value="announcement">企业公告</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="doc-content">文档内容:</label>
+                        <textarea id="doc-content" rows="3" placeholder="输入文档内容进行分析"></textarea>
+                    </div>
+                    <button class="btn" onclick="analyzeDocument()">分析文档</button>
+                </div>
+
+                <div class="section">
+                    <h3>🤖 智能问答</h3>
+                    <div class="input-group">
+                        <label for="question">问题:</label>
+                        <input type="text" id="question" placeholder="请输入您的问题">
+                    </div>
+                    <button class="btn" onclick="askQuestion()">提问</button>
+                </div>
+            </div>
+
+            <!-- 可视化区域 -->
+            <div class="visualization-area">
+                <h3>🕸️ 关系图谱可视化</h3>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #3498db;"></div>
+                        <span>企业</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #e67e22;"></div>
+                        <span>个人</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #9b59b6;"></div>
+                        <span>账户</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #e74c3c;"></div>
+                        <span>高风险</span>
+                    </div>
+                </div>
+                <div id="graph-container">
+                    <div class="loading">
+                        <p>请在左侧输入实体ID查询关系网络</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结果展示区域 -->
+        <div class="results-area">
+            <div class="results-tabs">
+                <button class="tab active" onclick="showTab('analysis')">风险分析</button>
+                <button class="tab" onclick="showTab('relations')">关系发现</button>
+                <button class="tab" onclick="showTab('documents')">文档分析</button>
+                <button class="tab" onclick="showTab('qa')">问答记录</button>
+            </div>
+
+            <div id="analysis-tab" class="tab-content active">
+                <h4>📈 风险分析结果</h4>
+                <div id="analysis-results">
+                    <p class="loading">暂无分析结果</p>
+                </div>
+            </div>
+
+            <div id="relations-tab" class="tab-content">
+                <h4>🔗 关系发现结果</h4>
+                <div id="relations-results">
+                    <p class="loading">暂无关系数据</p>
+                </div>
+            </div>
+
+            <div id="documents-tab" class="tab-content">
+                <h4>📋 文档分析结果</h4>
+                <div id="documents-results">
+                    <p class="loading">暂无文档分析结果</p>
+                </div>
+            </div>
+
+            <div id="qa-tab" class="tab-content">
+                <h4>💬 问答记录</h4>
+                <div id="qa-results">
+                    <p class="loading">暂无问答记录</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script>
+        // 全局变量
+        let currentGraph = null;
+        const API_BASE = 'http://localhost:8000/api';
+
+        // Tab切换功能
+        function showTab(tabName) {
+            // 隐藏所有tab内容
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // 显示选中的tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // 显示消息
+        function showMessage(message, type = 'info') {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = type === 'error' ? 'error' : type === 'success' ? 'success' : 'status-box';
+            messageDiv.textContent = message;
+            
+            const container = document.querySelector('.visualization-area');
+            container.insertBefore(messageDiv, container.firstChild);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        }
+
+        // 查询子图
+        async function querySubgraph() {
+            const entityId = document.getElementById('entity-id').value.trim();
+            const depth = parseInt(document.getElementById('query-depth').value);
+
+            if (!entityId) {
+                showMessage('请输入实体ID', 'error');
+                return;
+            }
+
+            try {
+                showMessage('正在查询关系网络...', 'info');
+                
+                // 模拟API调用 - 在实际环境中应该调用真实API
+                const mockData = generateMockGraphData(entityId, depth);
+                
+                displayGraph(mockData);
+                
+                // 更新关系结果
+                updateRelationsResults(mockData);
+                
+                showMessage('关系网络查询完成', 'success');
+            } catch (error) {
+                console.error('查询失败:', error);
+                showMessage('查询失败: ' + error.message, 'error');
+            }
+        }
+
+        // 风险分析
+        async function analyzeRisk() {
+            const entityId = document.getElementById('entity-id').value.trim();
+
+            if (!entityId) {
+                showMessage('请输入实体ID', 'error');
+                return;
+            }
+
+            try {
+                showMessage('正在进行风险分析...', 'info');
+                
+                // 模拟风险分析结果
+                const mockRiskAnalysis = generateMockRiskAnalysis(entityId);
+                
+                updateAnalysisResults(mockRiskAnalysis);
+                showTab('analysis');
+                
+                showMessage('风险分析完成', 'success');
+            } catch (error) {
+                console.error('风险分析失败:', error);
+                showMessage('风险分析失败: ' + error.message, 'error');
+            }
+        }
+
+        // 数据接入
+        async function ingestData() {
+            const dataType = document.getElementById('data-type').value;
+            const dataInput = document.getElementById('data-input').value.trim();
+
+            if (!dataInput) {
+                showMessage('请输入数据内容', 'error');
+                return;
+            }
+
+            try {
+                const data = JSON.parse(dataInput);
+                showMessage('数据接入成功', 'success');
+                
+                // 清空输入框
+                document.getElementById('data-input').value = '';
+            } catch (error) {
+                if (error instanceof SyntaxError) {
+                    showMessage('JSON格式错误，请检查数据格式', 'error');
+                } else {
+                    showMessage('数据接入失败: ' + error.message, 'error');
+                }
+            }
+        }
+
+        // 加载示例数据
+        function loadSampleData() {
+            const sampleData = {
+                business_registration: {
+                    "company_name": "示例科技有限公司",
+                    "unified_social_credit_code": "91110000123456789X",
+                    "registered_capital": 5000000,
+                    "establishment_date": "2020-01-15",
+                    "business_status": "正常",
+                    "industry_code": "6420",
+                    "legal_representative": "张三"
+                }
+            };
+
+            const dataType = document.getElementById('data-type').value;
+            document.getElementById('data-input').value = JSON.stringify(sampleData[dataType] || sampleData.business_registration, null, 2);
+        }
+
+        // 分析文档
+        async function analyzeDocument() {
+            const docType = document.getElementById('doc-type').value;
+            const docContent = document.getElementById('doc-content').value.trim();
+
+            if (!docContent) {
+                showMessage('请输入文档内容', 'error');
+                return;
+            }
+
+            try {
+                showMessage('正在分析文档...', 'info');
+                
+                // 模拟文档分析结果
+                const mockDocumentAnalysis = generateMockDocumentAnalysis(docType, docContent);
+                
+                updateDocumentResults(mockDocumentAnalysis);
+                showTab('documents');
+                
+                showMessage('文档分析完成', 'success');
+            } catch (error) {
+                console.error('文档分析失败:', error);
+                showMessage('文档分析失败: ' + error.message, 'error');
+            }
+        }
+
+        // 智能问答
+        async function askQuestion() {
+            const question = document.getElementById('question').value.trim();
+
+            if (!question) {
+                showMessage('请输入问题', 'error');
+                return;
+            }
+
+            try {
+                showMessage('正在处理问题...', 'info');
+                
+                // 模拟问答结果
+                const mockAnswer = generateMockAnswer(question);
+                
+                updateQAResults(question, mockAnswer);
+                showTab('qa');
+                
+                // 清空输入框
+                document.getElementById('question').value = '';
+                
+                showMessage('问题处理完成', 'success');
+            } catch (error) {
+                console.error('问答失败:', error);
+                showMessage('问答失败: ' + error.message, 'error');
+            }
+        }
+
+        // 生成模拟图数据
+        function generateMockGraphData(centerEntityId, depth) {
+            const nodes = [
+                {
+                    id: centerEntityId,
+                    type: 'enterprise',
+                    name: '中心企业',
+                    risk_score: 0.65,
+                    risk_level: 'medium'
+                }
+            ];
+
+            const edges = [];
+
+            // 生成相关节点和边
+            for (let i = 1; i <= depth * 3; i++) {
+                const nodeId = `entity_${i}`;
+                const nodeType = i % 3 === 0 ? 'person' : i % 3 === 1 ? 'enterprise' : 'account';
+                const riskScore = Math.random();
+                
+                nodes.push({
+                    id: nodeId,
+                    type: nodeType,
+                    name: `${nodeType === 'enterprise' ? '企业' : nodeType === 'person' ? '个人' : '账户'}_${i}`,
+                    risk_score: riskScore,
+                    risk_level: riskScore > 0.7 ? 'high' : riskScore > 0.4 ? 'medium' : 'low'
+                });
+
+                edges.push({
+                    source: i <= 3 ? centerEntityId : `entity_${Math.floor(Math.random() * (i-1)) + 1}`,
+                    target: nodeId,
+                    type: ['equity', 'guarantee', 'transaction', 'employment'][Math.floor(Math.random() * 4)],
+                    weight: Math.random(),
+                    confidence: 0.8 + Math.random() * 0.2
+                });
+            }
+
+            return { nodes, edges };
+        }
+
+        // 生成模拟风险分析结果
+        function generateMockRiskAnalysis(entityId) {
+            return {
+                entity_id: entityId,
+                risk_score: 0.65,
+                risk_level: 'medium',
+                risk_factors: [
+                    { type: 'financial', description: '财务健康度偏低，现金流紧张' },
+                    { type: 'legal', description: '存在2起未结诉讼案件' },
+                    { type: 'operational', description: '关联企业风险传染可能性' }
+                ],
+                contagion_paths: [
+                    {
+                        source_id: entityId,
+                        target_id: 'entity_1',
+                        contagion_probability: 0.75,
+                        impact_severity: 'high'
+                    }
+                ],
+                hidden_relations: [
+                    {
+                        source_id: entityId,
+                        target_id: 'entity_2',
+                        relation_type: 'guarantee',
+                        confidence: 0.85
+                    }
+                ]
+            };
+        }
+
+        // 生成模拟文档分析结果
+        function generateMockDocumentAnalysis(docType, content) {
+            return {
+                document_type: docType,
+                sentiment: {
+                    score: 0.3,
+                    label: 'negative',
+                    confidence: 0.8
+                },
+                entities: [
+                    { text: '示例公司', type: 'company', confidence: 0.9 },
+                    { text: '张总', type: 'person', confidence: 0.7 }
+                ],
+                relations: [
+                    {
+                        type: 'employment',
+                        source: '张总',
+                        target: '示例公司',
+                        confidence: 0.85
+                    }
+                ],
+                risk_indicators: [
+                    {
+                        type: 'financial_risk',
+                        keyword: '亏损',
+                        severity: 'medium',
+                        context: '...公司去年亏损严重...'
+                    }
+                ]
+            };
+        }
+
+        // 生成模拟问答结果
+        function generateMockAnswer(question) {
+            if (question.includes('风险')) {
+                return {
+                    answer: '根据图神经网络分析，该实体当前风险等级为中等。主要风险因子包括财务健康度偏低和潜在的关联风险传染。建议加强财务监控并关注关联企业动态。',
+                    confidence: 0.85
+                };
+            } else if (question.includes('关系')) {
+                return {
+                    answer: '该实体在关系网络中具有重要的枢纽地位，与多个企业和个人存在股权、担保等关系。发现了2条隐性关联路径，建议进一步调查。',
+                    confidence: 0.78
+                };
+            } else {
+                return {
+                    answer: '感谢您的问题。基于当前数据分析，建议您提供更具体的实体信息以获得更精准的分析结果。',
+                    confidence: 0.6
+                };
+            }
+        }
+
+        // 显示图谱
+        function displayGraph(data) {
+            const container = document.getElementById('graph-container');
+            container.innerHTML = '';
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            const svg = d3.select('#graph-container')
+                .append('svg')
+                .attr('width', width)
+                .attr('height', height);
+
+            // 创建力导向图
+            const simulation = d3.forceSimulation(data.nodes)
+                .force('link', d3.forceLink(data.edges).id(d => d.id).distance(80))
+                .force('charge', d3.forceManyBody().strength(-300))
+                .force('center', d3.forceCenter(width / 2, height / 2));
+
+            // 绘制边
+            const links = svg.selectAll('.link')
+                .data(data.edges)
+                .enter().append('line')
+                .attr('class', 'link')
+                .attr('stroke', '#999')
+                .attr('stroke-width', d => Math.sqrt(d.weight * 5));
+
+            // 绘制节点
+            const nodes = svg.selectAll('.node')
+                .data(data.nodes)
+                .enter().append('circle')
+                .attr('class', 'node')
+                .attr('r', 12)
+                .attr('fill', d => getNodeColor(d.type, d.risk_level))
+                .call(d3.drag()
+                    .on('start', dragstarted)
+                    .on('drag', dragged)
+                    .on('end', dragended));
+
+            // 添加标签
+            const labels = svg.selectAll('.label')
+                .data(data.nodes)
+                .enter().append('text')
+                .attr('class', 'label')
+                .attr('text-anchor', 'middle')
+                .attr('dy', '.35em')
+                .style('font-size', '10px')
+                .style('fill', '#333')
+                .text(d => d.name);
+
+            // 添加节点提示
+            nodes.append('title')
+                .text(d => `${d.name}\n风险等级: ${d.risk_level}\n风险分数: ${d.risk_score.toFixed(2)}`);
+
+            // 更新位置
+            simulation.on('tick', () => {
+                links
+                    .attr('x1', d => d.source.x)
+                    .attr('y1', d => d.source.y)
+                    .attr('x2', d => d.target.x)
+                    .attr('y2', d => d.target.y);
+
+                nodes
+                    .attr('cx', d => d.x)
+                    .attr('cy', d => d.y);
+
+                labels
+                    .attr('x', d => d.x)
+                    .attr('y', d => d.y + 20);
+            });
+
+            function dragstarted(event, d) {
+                if (!event.active) simulation.alphaTarget(0.3).restart();
+                d.fx = d.x;
+                d.fy = d.y;
+            }
+
+            function dragged(event, d) {
+                d.fx = event.x;
+                d.fy = event.y;
+            }
+
+            function dragended(event, d) {
+                if (!event.active) simulation.alphaTarget(0);
+                d.fx = null;
+                d.fy = null;
+            }
+
+            currentGraph = data;
+        }
+
+        // 获取节点颜色
+        function getNodeColor(type, riskLevel) {
+            const baseColors = {
+                'enterprise': '#3498db',
+                'person': '#e67e22',
+                'account': '#9b59b6',
+                'contract': '#1abc9c',
+                'event': '#e74c3c'
+            };
+
+            let color = baseColors[type] || '#95a5a6';
+
+            // 根据风险等级调整颜色深度
+            if (riskLevel === 'high' || riskLevel === 'critical') {
+                color = '#e74c3c';
+            }
+
+            return color;
+        }
+
+        // 更新分析结果
+        function updateAnalysisResults(analysis) {
+            const container = document.getElementById('analysis-results');
+            
+            const html = `
+                <div class="entity-card">
+                    <h5>实体: ${analysis.entity_id}</h5>
+                    <p><strong>风险评分:</strong> ${analysis.risk_score.toFixed(2)}</p>
+                    <p><strong>风险等级:</strong> <span class="risk-level-${analysis.risk_level}">${analysis.risk_level.toUpperCase()}</span></p>
+                    
+                    <h6>风险因子:</h6>
+                    <ul>
+                        ${analysis.risk_factors.map(factor => `<li><strong>${factor.type}:</strong> ${factor.description}</li>`).join('')}
+                    </ul>
+                    
+                    <h6>风险传染路径:</h6>
+                    <ul>
+                        ${analysis.contagion_paths.map(path => `
+                            <li>${path.source_id} → ${path.target_id} (概率: ${(path.contagion_probability * 100).toFixed(1)}%)</li>
+                        `).join('')}
+                    </ul>
+                    
+                    <h6>隐性关系:</h6>
+                    <ul>
+                        ${analysis.hidden_relations.map(rel => `
+                            <li>${rel.source_id} ↔ ${rel.target_id} (${rel.relation_type}, 置信度: ${(rel.confidence * 100).toFixed(1)}%)</li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        // 更新关系结果
+        function updateRelationsResults(graphData) {
+            const container = document.getElementById('relations-results');
+            
+            const html = `
+                <div class="entity-card">
+                    <h5>关系网络统计</h5>
+                    <p><strong>节点数量:</strong> ${graphData.nodes.length}</p>
+                    <p><strong>边数量:</strong> ${graphData.edges.length}</p>
+                    
+                    <h6>节点类型分布:</h6>
+                    <ul>
+                        ${Object.entries(
+                            graphData.nodes.reduce((acc, node) => {
+                                acc[node.type] = (acc[node.type] || 0) + 1;
+                                return acc;
+                            }, {})
+                        ).map(([type, count]) => `<li>${type}: ${count}</li>`).join('')}
+                    </ul>
+                    
+                    <h6>关系类型分布:</h6>
+                    <ul>
+                        ${Object.entries(
+                            graphData.edges.reduce((acc, edge) => {
+                                acc[edge.type] = (acc[edge.type] || 0) + 1;
+                                return acc;
+                            }, {})
+                        ).map(([type, count]) => `<li>${type}: ${count}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        // 更新文档分析结果
+        function updateDocumentResults(analysis) {
+            const container = document.getElementById('documents-results');
+            
+            const html = `
+                <div class="entity-card">
+                    <h5>文档分析结果</h5>
+                    <p><strong>文档类型:</strong> ${analysis.document_type}</p>
+                    <p><strong>情感倾向:</strong> ${analysis.sentiment.label} (${(analysis.sentiment.score * 100).toFixed(1)}%)</p>
+                    
+                    <h6>识别实体:</h6>
+                    <ul>
+                        ${analysis.entities.map(entity => `<li>${entity.text} (${entity.type})</li>`).join('')}
+                    </ul>
+                    
+                    <h6>抽取关系:</h6>
+                    <ul>
+                        ${analysis.relations.map(rel => `<li>${rel.source} → ${rel.target} (${rel.type})</li>`).join('')}
+                    </ul>
+                    
+                    <h6>风险指标:</h6>
+                    <ul>
+                        ${analysis.risk_indicators.map(indicator => `
+                            <li><strong>${indicator.type}:</strong> ${indicator.keyword} - ${indicator.context}</li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        // 更新问答结果
+        function updateQAResults(question, answer) {
+            const container = document.getElementById('qa-results');
+            
+            const timestamp = new Date().toLocaleString();
+            const newQA = `
+                <div class="entity-card">
+                    <p><strong>问题:</strong> ${question}</p>
+                    <p><strong>回答:</strong> ${answer.answer}</p>
+                    <p><small>置信度: ${(answer.confidence * 100).toFixed(1)}% | 时间: ${timestamp}</small></p>
+                </div>
+            `;
+            
+            if (container.innerHTML.includes('暂无问答记录')) {
+                container.innerHTML = newQA;
+            } else {
+                container.innerHTML = newQA + container.innerHTML;
+            }
+        }
+
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置示例实体ID
+            document.getElementById('entity-id').value = 'enterprise_demo_001';
+            
+            showMessage('系统已就绪，可以开始查询分析', 'success');
+        });
+    </script>
+</body>
+</html>

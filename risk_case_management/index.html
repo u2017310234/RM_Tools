@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风险案例管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.0/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>风险案例管理系统</h1>
+            <div class="user-info">
+                <span id="currentUser">管理员</span>
+                <button id="logoutBtn">退出</button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="case-management">案例管理</button>
+            <button class="tab-btn" data-tab="case-search">案例查询</button>
+            <button class="tab-btn" data-tab="analysis">分析展示</button>
+            <button class="tab-btn" data-tab="knowledge">知识关联</button>
+            <button class="tab-btn" data-tab="settings">系统设置</button>
+        </nav>
+
+        <!-- Case Management Tab -->
+        <div id="case-management" class="tab-content active">
+            <div class="section">
+                <h2>案例录入</h2>
+                <div class="input-methods">
+                    <button id="manualInputBtn" class="btn primary">手工录入</button>
+                    <button id="batchImportBtn" class="btn secondary">批量导入</button>
+                    <input type="file" id="fileInput" accept=".xlsx,.csv" style="display: none;">
+                </div>
+
+                <!-- Manual Input Form -->
+                <form id="caseForm" class="case-form">
+                    <div class="form-grid">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h3>基本信息</h3>
+                            <div class="form-group">
+                                <label>案例类型:</label>
+                                <select id="caseType" required>
+                                    <option value="">请选择</option>
+                                    <option value="enterprise">企业</option>
+                                    <option value="individual">个人</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>企业/个人名称:</label>
+                                <input type="text" id="entityName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>行业:</label>
+                                <select id="industry" required>
+                                    <option value="">请选择</option>
+                                    <option value="finance">金融业</option>
+                                    <option value="manufacturing">制造业</option>
+                                    <option value="retail">零售业</option>
+                                    <option value="technology">科技业</option>
+                                    <option value="real-estate">房地产</option>
+                                    <option value="other">其他</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>地区:</label>
+                                <select id="region" required>
+                                    <option value="">请选择</option>
+                                    <option value="beijing">北京</option>
+                                    <option value="shanghai">上海</option>
+                                    <option value="guangzhou">广州</option>
+                                    <option value="shenzhen">深圳</option>
+                                    <option value="other">其他</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Risk Event Information -->
+                        <div class="form-section">
+                            <h3>风险事件信息</h3>
+                            <div class="form-group">
+                                <label>风险事件类型:</label>
+                                <select id="riskType" required>
+                                    <option value="">请选择</option>
+                                    <option value="credit">信用风险</option>
+                                    <option value="market">市场风险</option>
+                                    <option value="operational">操作风险</option>
+                                    <option value="compliance">合规风险</option>
+                                    <option value="liquidity">流动性风险</option>
+                                    <option value="reputation">声誉风险</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>发生时间:</label>
+                                <input type="date" id="occurDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>涉案金额 (万元):</label>
+                                <input type="number" id="amount" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>风险等级:</label>
+                                <select id="riskLevel" required>
+                                    <option value="">请选择</option>
+                                    <option value="low">低风险</option>
+                                    <option value="medium">中风险</option>
+                                    <option value="high">高风险</option>
+                                    <option value="critical">极高风险</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Information -->
+                        <div class="form-section full-width">
+                            <h3>详细信息</h3>
+                            <div class="form-group">
+                                <label>风险成因:</label>
+                                <textarea id="riskCause" rows="3" placeholder="请详细描述风险产生的原因..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>处理措施:</label>
+                                <textarea id="treatment" rows="3" placeholder="请描述采取的处理措施..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>处理结果:</label>
+                                <textarea id="result" rows="3" placeholder="请描述处理结果..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>经验总结:</label>
+                                <textarea id="summary" rows="3" placeholder="请总结经验教训和防控要点..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>自定义标签:</label>
+                                <input type="text" id="tags" placeholder="用逗号分隔多个标签">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">保存案例</button>
+                        <button type="button" id="resetForm" class="btn secondary">重置</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Case List -->
+            <div class="section">
+                <h2>案例列表</h2>
+                <div class="case-list-controls">
+                    <select id="statusFilter">
+                        <option value="">全部状态</option>
+                        <option value="pending">待审核</option>
+                        <option value="approved">已审核</option>
+                        <option value="rejected">已拒绝</option>
+                    </select>
+                    <button id="refreshList" class="btn secondary">刷新</button>
+                </div>
+                <div id="caseList" class="case-list"></div>
+            </div>
+        </div>
+
+        <!-- Case Search Tab -->
+        <div id="case-search" class="tab-content">
+            <div class="section">
+                <h2>案例查询与检索</h2>
+                
+                <!-- Search Interface -->
+                <div class="search-panel">
+                    <div class="search-basic">
+                        <input type="text" id="searchKeyword" placeholder="请输入关键词进行全文检索...">
+                        <button id="searchBtn" class="btn primary">搜索</button>
+                        <button id="advancedSearchToggle" class="btn secondary">高级搜索</button>
+                    </div>
+
+                    <!-- Advanced Search -->
+                    <div id="advancedSearch" class="advanced-search" style="display: none;">
+                        <div class="filter-grid">
+                            <div class="filter-group">
+                                <label>行业:</label>
+                                <select id="searchIndustry">
+                                    <option value="">全部</option>
+                                    <option value="finance">金融业</option>
+                                    <option value="manufacturing">制造业</option>
+                                    <option value="retail">零售业</option>
+                                    <option value="technology">科技业</option>
+                                    <option value="real-estate">房地产</option>
+                                    <option value="other">其他</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>风险类型:</label>
+                                <select id="searchRiskType">
+                                    <option value="">全部</option>
+                                    <option value="credit">信用风险</option>
+                                    <option value="market">市场风险</option>
+                                    <option value="operational">操作风险</option>
+                                    <option value="compliance">合规风险</option>
+                                    <option value="liquidity">流动性风险</option>
+                                    <option value="reputation">声誉风险</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>时间区间:</label>
+                                <input type="date" id="searchDateFrom">
+                                <span>至</span>
+                                <input type="date" id="searchDateTo">
+                            </div>
+                            <div class="filter-group">
+                                <label>金额范围 (万元):</label>
+                                <input type="number" id="searchAmountMin" placeholder="最小金额">
+                                <span>至</span>
+                                <input type="number" id="searchAmountMax" placeholder="最大金额">
+                            </div>
+                        </div>
+                        <button id="applyFilters" class="btn primary">应用筛选</button>
+                        <button id="clearFilters" class="btn secondary">清除筛选</button>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div id="searchResults" class="search-results">
+                    <div class="results-header">
+                        <span id="resultsCount">搜索结果: 0 条</span>
+                        <div class="sort-options">
+                            <label>排序:</label>
+                            <select id="sortBy">
+                                <option value="date">按时间</option>
+                                <option value="amount">按金额</option>
+                                <option value="relevance">按相关性</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="resultsList" class="results-list"></div>
+                </div>
+
+                <!-- Similar Cases -->
+                <div id="similarCases" class="similar-cases" style="display: none;">
+                    <h3>相似案例推荐</h3>
+                    <div id="similarCasesList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Tab -->
+        <div id="analysis" class="tab-content">
+            <div class="section">
+                <h2>分析与展示</h2>
+                
+                <!-- Statistics Dashboard -->
+                <div class="dashboard">
+                    <div class="stat-cards">
+                        <div class="stat-card">
+                            <h3>案例总数</h3>
+                            <div class="stat-value" id="totalCases">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>总涉案金额</h3>
+                            <div class="stat-value" id="totalAmount">0万元</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>高风险案例</h3>
+                            <div class="stat-value" id="highRiskCases">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>本月新增</h3>
+                            <div class="stat-value" id="monthlyNew">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="charts-grid">
+                        <div class="chart-container">
+                            <h3>风险类型分布</h3>
+                            <canvas id="riskTypeChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>行业分布</h3>
+                            <canvas id="industryChart"></canvas>
+                        </div>
+                        <div class="chart-container full-width">
+                            <h3>风险事件趋势分析</h3>
+                            <div id="trendChart" style="height: 300px;"></div>
+                        </div>
+                        <div class="chart-container">
+                            <h3>地区分布热力图</h3>
+                            <div id="regionChart" style="height: 300px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Knowledge Association Tab -->
+        <div id="knowledge" class="tab-content">
+            <div class="section">
+                <h2>知识关联</h2>
+                
+                <!-- Risk Indicators -->
+                <div class="knowledge-section">
+                    <h3>风险指标关联</h3>
+                    <div class="indicator-grid">
+                        <div class="indicator-card">
+                            <h4>信用评级指标</h4>
+                            <div class="indicator-content">
+                                <p>AAA级企业违约率: 0.02%</p>
+                                <p>AA级企业违约率: 0.15%</p>
+                                <p>A级企业违约率: 0.45%</p>
+                            </div>
+                        </div>
+                        <div class="indicator-card">
+                            <h4>财务指标预警</h4>
+                            <div class="indicator-content">
+                                <p>资产负债率 > 70%</p>
+                                <p>流动比率 < 1.0</p>
+                                <p>净利润增长率 < -20%</p>
+                            </div>
+                        </div>
+                        <div class="indicator-card">
+                            <h4>外部数据关联</h4>
+                            <div class="indicator-content">
+                                <p>工商信息变更频率</p>
+                                <p>舆情负面信息数量</p>
+                                <p>行业风险指数</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Knowledge Cards -->
+                <div class="knowledge-section">
+                    <h3>经验总结 - 知识卡片</h3>
+                    <div id="knowledgeCards" class="knowledge-cards">
+                        <!-- Knowledge cards will be generated dynamically -->
+                    </div>
+                    <button id="generateKnowledgeBtn" class="btn primary">生成知识卡片</button>
+                </div>
+
+                <!-- Risk Warning -->
+                <div class="knowledge-section">
+                    <h3>风险预警</h3>
+                    <div class="warning-panel">
+                        <div class="warning-item high">
+                            <span class="warning-level">高风险</span>
+                            <span class="warning-message">制造业信用风险案例增长30%</span>
+                            <span class="warning-time">2小时前</span>
+                        </div>
+                        <div class="warning-item medium">
+                            <span class="warning-level">中风险</span>
+                            <span class="warning-message">房地产行业流动性风险上升</span>
+                            <span class="warning-time">1天前</span>
+                        </div>
+                        <div class="warning-item low">
+                            <span class="warning-level">低风险</span>
+                            <span class="warning-message">金融业合规风险保持稳定</span>
+                            <span class="warning-time">3天前</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <div class="section">
+                <h2>系统设置</h2>
+                
+                <!-- User Management -->
+                <div class="settings-section">
+                    <h3>用户权限管理</h3>
+                    <div class="user-management">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>用户名</th>
+                                    <th>角色</th>
+                                    <th>权限级别</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <tr>
+                                    <td>admin</td>
+                                    <td>系统管理员</td>
+                                    <td>完全权限</td>
+                                    <td>活跃</td>
+                                    <td>
+                                        <button class="btn small">编辑</button>
+                                        <button class="btn small danger">禁用</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>analyst</td>
+                                    <td>风险分析师</td>
+                                    <td>读写权限</td>
+                                    <td>活跃</td>
+                                    <td>
+                                        <button class="btn small">编辑</button>
+                                        <button class="btn small danger">禁用</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button id="addUserBtn" class="btn primary">添加用户</button>
+                    </div>
+                </div>
+
+                <!-- Approval Workflow -->
+                <div class="settings-section">
+                    <h3>审批流程配置</h3>
+                    <div class="workflow-config">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="requireApproval" checked>
+                                案例录入需要审批
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="requireModificationApproval" checked>
+                                案例修改需要审批
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>审批人员:</label>
+                            <select id="approverSelect" multiple>
+                                <option value="admin">系统管理员</option>
+                                <option value="supervisor">主管</option>
+                                <option value="senior-analyst">资深分析师</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Security -->
+                <div class="settings-section">
+                    <h3>数据安全设置</h3>
+                    <div class="security-config">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="enableDataMasking" checked>
+                                启用数据脱敏
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="enableAuditLog" checked>
+                                启用操作审计
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="enableEncryption" checked>
+                                启用数据加密传输
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Log -->
+                <div class="settings-section">
+                    <h3>操作审计日志</h3>
+                    <div class="audit-log">
+                        <div class="log-filters">
+                            <select id="logUserFilter">
+                                <option value="">全部用户</option>
+                                <option value="admin">admin</option>
+                                <option value="analyst">analyst</option>
+                            </select>
+                            <select id="logActionFilter">
+                                <option value="">全部操作</option>
+                                <option value="create">新建</option>
+                                <option value="update">修改</option>
+                                <option value="delete">删除</option>
+                                <option value="view">查看</option>
+                            </select>
+                            <button id="filterLogsBtn" class="btn secondary">筛选</button>
+                        </div>
+                        <div id="auditLogList" class="log-list">
+                            <div class="log-entry">
+                                <span class="log-time">2024-01-15 10:30:25</span>
+                                <span class="log-user">admin</span>
+                                <span class="log-action">创建案例</span>
+                                <span class="log-detail">创建了信用风险案例 #1001</span>
+                            </div>
+                            <div class="log-entry">
+                                <span class="log-time">2024-01-15 10:15:12</span>
+                                <span class="log-user">analyst</span>
+                                <span class="log-action">查询案例</span>
+                                <span class="log-detail">查询了制造业相关案例</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Case Detail Modal -->
+    <div id="caseModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>案例详情</h2>
+            <div id="caseDetails"></div>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>用户管理</h2>
+            <form id="userForm">
+                <div class="form-group">
+                    <label>用户名:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>角色:</label>
+                    <select id="userRole" required>
+                        <option value="">请选择</option>
+                        <option value="admin">系统管理员</option>
+                        <option value="analyst">风险分析师</option>
+                        <option value="viewer">查看者</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>权限级别:</label>
+                    <select id="userPermission" required>
+                        <option value="">请选择</option>
+                        <option value="full">完全权限</option>
+                        <option value="read-write">读写权限</option>
+                        <option value="read-only">只读权限</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn primary">保存</button>
+                    <button type="button" class="btn secondary" onclick="closeModal('userModal')">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

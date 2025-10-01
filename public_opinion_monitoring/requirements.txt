@@ -1,0 +1,214 @@
+# 舆情监控与风险预警系统依赖包
+# Public Opinion Monitoring & Risk Early Warning System Dependencies
+
+# Web框架
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+websockets==12.0
+
+# 异步HTTP客户端
+aiohttp==3.9.0
+requests==2.31.0
+
+# 数据处理
+pandas==2.1.3
+numpy==1.25.2
+
+# 文本处理和NLP
+jieba==0.42.1
+beautifulsoup4==4.12.2
+feedparser==6.0.10
+
+# 大语言模型集成
+openai==1.3.0
+
+# 机器学习和数据科学
+scikit-learn==1.3.2
+networkx==3.2.1
+
+# 数据库（可选）
+sqlite3  # Python标准库
+# pymongo==4.6.0  # 如果使用MongoDB
+# redis==5.0.1     # 如果使用Redis
+
+# 可视化
+matplotlib==3.8.2
+plotly==5.17.0
+
+# 时间处理
+python-dateutil==2.8.2
+
+# 配置文件处理
+pyyaml==6.0.1
+
+# 日志处理
+loguru==0.7.2
+
+# 邮件发送
+smtplib  # Python标准库
+
+# 加密和安全
+cryptography==41.0.7
+
+# 开发和测试工具
+pytest==7.4.3
+pytest-asyncio==0.21.1
+black==23.11.0
+flake8==6.1.0
+
+# 性能监控
+psutil==5.9.6
+
+# HTML解析
+lxml==4.9.3
+
+# 时区处理
+pytz==2023.3
+
+# 环境变量管理
+python-dotenv==1.0.0
+
+# JSON处理增强
+orjson==3.9.10
+
+# 并发处理
+concurrent-futures==3.1.1  # Python 3.2+已内置，此处仅作标注
+
+# 数据验证
+pydantic==2.5.0
+
+# HTTP状态码
+httpx==0.25.2
+
+# 缓存
+cachetools==5.3.2
+
+# 文件监控
+watchdog==3.0.0
+
+# 进度条
+tqdm==4.66.1
+
+# 图像处理（如果需要处理图表）
+Pillow==10.1.0
+
+# 正则表达式增强
+regex==2023.10.3
+
+# 字符串相似度计算
+difflib  # Python标准库
+fuzzywuzzy==0.18.0
+python-Levenshtein==0.23.0
+
+# 多进程处理
+multiprocessing  # Python标准库
+
+# 内存优化
+memory-profiler==0.61.0
+
+# 配置管理
+configparser  # Python标准库
+
+# URL处理
+urllib3==2.1.0
+
+# 时间戳处理
+arrow==1.3.0
+
+# 文本编码检测
+chardet==5.2.0
+
+# XML处理
+xmltodict==0.13.0
+
+# 压缩处理
+zipfile  # Python标准库
+gzip     # Python标准库
+
+# 系统信息
+platform  # Python标准库
+os        # Python标准库
+sys       # Python标准库
+
+# 随机数生成
+random    # Python标准库
+uuid      # Python标准库
+
+# 数学计算
+math      # Python标准库
+statistics # Python标准库
+
+# 文件路径处理
+pathlib   # Python标准库
+
+# 线程处理
+threading # Python标准库
+
+# 信号处理
+signal    # Python标准库
+
+# 垃圾回收
+gc        # Python标准库
+
+# 内存管理
+weakref   # Python标准库
+
+# 序列化
+pickle    # Python标准库
+
+# 临时文件
+tempfile  # Python标准库
+
+# 子进程
+subprocess # Python标准库
+
+# 网络处理
+socket    # Python标准库
+
+# 文件操作
+shutil    # Python标准库
+
+# 迭代工具
+itertools # Python标准库
+
+# 集合操作
+collections # Python标准库
+
+# 函数工具
+functools # Python标准库
+
+# 操作符
+operator  # Python标准库
+
+# 复制操作
+copy      # Python标准库
+
+# 上下文管理
+contextlib # Python标准库
+
+# 抽象基类
+abc       # Python标准库
+
+# 数据类
+dataclasses # Python标准库
+
+# 枚举
+enum      # Python标准库
+
+# 类型提示
+typing    # Python标准库
+
+# 异步支持
+asyncio   # Python标准库
+
+# 警告处理
+warnings  # Python标准库
+
+# 异常处理
+traceback # Python标准库
+
+# 调试
+pdb       # Python标准库
+
+# 内置函数
+builtins  # Python标准库

@@ -1,0 +1,53 @@
+{
+  "enable_llm_prediction": true,
+  "llm_config": {
+    "model": "gpt-4",
+    "openai_api_key": "",
+    "base_url": null,
+    "max_tokens": 2000,
+    "temperature": 0.3,
+    "prediction_days": 7,
+    "min_historical_days": 14,
+    "cache_ttl_minutes": 30,
+    "timeout": 60
+  },
+  "prediction_schedule": {
+    "interval_hours": 24,
+    "entities": [
+      "腾讯控股",
+      "阿里巴巴",
+      "比亚迪",
+      "中国平安",
+      "贵州茅台"
+    ]
+  },
+  "fallback_config": {
+    "use_traditional_prediction": true,
+    "confidence_penalty": 0.3
+  },
+  "advanced_features": {
+    "multi_model_ensemble": false,
+    "confidence_calibration": true,
+    "uncertainty_quantification": true,
+    "risk_scenario_generation": true
+  },
+  "prompt_templates": {
+    "system_prompt": "你是一位专业的金融风险分析师，擅长基于历史数据进行趋势预测和风险评估。",
+    "prediction_prompt_suffix": "请确保预测结果具有可操作性，为风险管理决策提供有价值的指导。",
+    "risk_categories": [
+      "财务风险",
+      "法律风险", 
+      "运营风险",
+      "市场风险",
+      "声誉风险",
+      "监管风险",
+      "ESG风险"
+    ]
+  },
+  "quality_control": {
+    "min_confidence_threshold": 0.3,
+    "max_prediction_horizon_days": 14,
+    "data_quality_check": true,
+    "outlier_detection": true
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "rules": [
+    {
+      "id": "high_risk_sanctions",
+      "title": "高风险制裁相关预警",
+      "description": "检测到高风险制裁相关内容",
+      "level": "high",
+      "conditions": {
+        "min_risk_score": 0.7,
+        "keywords": ["sanctions", "制裁", "OFAC", "blacklist", "embargo"],
+        "entity_types": ["PERSON", "ORG", "GPE"]
+      },
+      "source": "nlp_analysis",
+      "enabled": true
+    },
+    {
+      "id": "new_sanctions_entity",
+      "title": "新增制裁实体预警", 
+      "description": "发现新的制裁实体或更新",
+      "level": "medium",
+      "conditions": {
+        "min_risk_score": 0.5,
+        "keywords": ["new sanctions", "updated", "added", "新增", "更新"],
+        "geographic_mentions": ["Russia", "Iran", "North Korea", "Syria", "俄罗斯", "伊朗", "朝鲜", "叙利亚"]
+      },
+      "source": "sanctions_update",
+      "enabled": true
+    },
+    {
+      "id": "compliance_violation_risk",
+      "title": "合规违规风险预警",
+      "description": "检测到潜在的合规违规风险",
+      "level": "high", 
+      "conditions": {
+        "min_risk_score": 0.6,
+        "keywords": ["violation", "breach", "illegal", "unauthorized", "违规", "违法", "非法"],
+        "entity_types": ["ORG"]
+      },
+      "source": "compliance_monitor",
+      "enabled": true
+    },
+    {
+      "id": "geographic_risk_concentration",
+      "title": "地理风险集中预警",
+      "description": "特定地区风险事件集中",
+      "level": "medium",
+      "conditions": {
+        "min_risk_score": 0.4,
+        "geographic_mentions": ["Russia", "Belarus", "Iran", "North Korea", "Cuba", "Syria", "Venezuela", "Myanmar"]
+      },
+      "source": "geographic_analysis", 
+      "enabled": true
+    },
+    {
+      "id": "financial_sector_risk",
+      "title": "金融行业风险预警",
+      "description": "金融机构或服务相关的制裁风险",
+      "level": "high",
+      "conditions": {
+        "min_risk_score": 0.5,
+        "keywords": ["bank", "financial", "payment", "transfer", "swift", "银行", "金融", "支付", "转账"],
+        "entity_types": ["ORG"]
+      },
+      "source": "sector_analysis",
+      "enabled": true
+    }
+  ],
+  "notifications": {
+    "email": {
+      "enabled": false,
+      "smtp_server": "smtp.example.com",
+      "smtp_port": 587,
+      "username": "alerts@company.com",
+      "password": "",
+      "recipients": ["compliance@company.com", "risk@company.com"]
+    },
+    "slack": {
+      "enabled": false,
+      "webhook_url": "",
+      "channel": "#compliance-alerts"
+    },
+    "dingtalk": {
+      "enabled": false,
+      "webhook_url": "",
+      "secret": ""
+    },
+    "wechat_work": {
+      "enabled": false,
+      "webhook_url": ""
+    }
+  },
+  "thresholds": {
+    "critical_risk_score": 0.8,
+    "high_risk_score": 0.6,
+    "medium_risk_score": 0.4,
+    "max_alerts_per_hour": 10,
+    "alert_cooldown_minutes": 30
+  },
+  "escalation": {
+    "enabled": true,
+    "escalate_after_minutes": 60,
+    "escalation_levels": [
+      {
+        "level": 1,
+        "delay_minutes": 60,
+        "recipients": ["manager@company.com"]
+      },
+      {
+        "level": 2, 
+        "delay_minutes": 120,
+        "recipients": ["director@company.com"]
+      }
+    ]
+  }
+}

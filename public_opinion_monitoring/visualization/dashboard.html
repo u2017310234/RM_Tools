@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>舆情监控与风险预警仪表盘</title>
+    
+    <!-- 引入样式库 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- 引入图表库 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #1f2937;
+            --secondary-color: #374151;
+            --accent-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-color: #f9fafb;
+        }
+
+        body {
+            background-color: var(--light-color);
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 4px 0;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--accent-color), #60a5fa);
+            color: white;
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, var(--success-color), #34d399);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, var(--warning-color), #fbbf24);
+        }
+
+        .stat-card.danger {
+            background: linear-gradient(135deg, var(--danger-color), #f87171);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .network-container {
+            height: 500px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .alert-item {
+            border-left: 4px solid;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .alert-item:hover {
+            transform: translateX(5px);
+        }
+
+        .alert-item.high {
+            border-left-color: var(--danger-color);
+        }
+
+        .alert-item.medium {
+            border-left-color: var(--warning-color);
+        }
+
+        .alert-item.low {
+            border-left-color: var(--success-color);
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-online {
+            background-color: var(--success-color);
+            animation: pulse 2s infinite;
+        }
+
+        .status-offline {
+            background-color: var(--danger-color);
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .metric-trend {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .trend-up {
+            color: var(--success-color);
+        }
+
+        .trend-down {
+            color: var(--danger-color);
+        }
+
+        .data-table {
+            font-size: 0.9em;
+        }
+
+        .progress-thin {
+            height: 4px;
+        }
+
+        .header-stats {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏 -->
+            <div class="col-md-2 p-0">
+                <div class="sidebar p-3">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-chart-line fa-2x text-white me-3"></i>
+                        <div>
+                            <h5 class="mb-0">舆情监控</h5>
+                            <small class="text-muted">智能预警系统</small>
+                        </div>
+                    </div>
+                    
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#overview" data-tab="overview">
+                            <i class="fas fa-tachometer-alt me-2"></i>概览
+                        </a>
+                        <a class="nav-link" href="#monitoring" data-tab="monitoring">
+                            <i class="fas fa-eye me-2"></i>实时监控
+                        </a>
+                        <a class="nav-link" href="#analysis" data-tab="analysis">
+                            <i class="fas fa-brain me-2"></i>智能分析
+                        </a>
+                        <a class="nav-link" href="#alerts" data-tab="alerts">
+                            <i class="fas fa-exclamation-triangle me-2"></i>风险预警
+                        </a>
+                        <a class="nav-link" href="#reports" data-tab="reports">
+                            <i class="fas fa-file-alt me-2"></i>报告管理
+                        </a>
+                        <a class="nav-link" href="#settings" data-tab="settings">
+                            <i class="fas fa-cog me-2"></i>系统设置
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- 主内容区 -->
+            <div class="col-md-10 p-4">
+                <!-- 页头统计 -->
+                <div class="header-stats">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="text-muted mb-1">今日采集</h6>
+                                    <h4 class="mb-0" id="todayArticles">1,234</h4>
+                                </div>
+                                <div class="text-primary">
+                                    <i class="fas fa-newspaper fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="text-muted mb-1">风险事件</h6>
+                                    <h4 class="mb-0" id="riskEvents">23</h4>
+                                </div>
+                                <div class="text-warning">
+                                    <i class="fas fa-exclamation-triangle fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="text-muted mb-1">平均风险</h6>
+                                    <h4 class="mb-0" id="avgRisk">0.35</h4>
+                                </div>
+                                <div class="text-success">
+                                    <i class="fas fa-shield-alt fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="text-muted mb-1">系统状态</h6>
+                                    <div>
+                                        <span class="status-indicator status-online"></span>
+                                        <span>正常运行</span>
+                                    </div>
+                                </div>
+                                <div class="text-success">
+                                    <i class="fas fa-heartbeat fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 概览页面 -->
+                <div id="tab-overview" class="tab-content">
+                    <div class="row mb-4">
+                        <!-- 风险趋势图 -->
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title mb-0">风险趋势分析</h5>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <button type="button" class="btn btn-outline-primary active" data-period="7d">7天</button>
+                                        <button type="button" class="btn btn-outline-primary" data-period="30d">30天</button>
+                                        <button type="button" class="btn btn-outline-primary" data-period="90d">90天</button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="riskTrendChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 情感分布 -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">情感分布</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="sentimentChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <!-- 数据源统计 -->
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">数据源统计</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="sourceChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 最新预警 -->
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">最新预警</h5>
+                                </div>
+                                <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+                                    <div id="latestAlerts">
+                                        <!-- 预警列表将在这里动态生成 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关系图谱 -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">实体关系图谱</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="networkGraph" class="network-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 实时监控页面 -->
+                <div id="tab-monitoring" class="tab-content" style="display: none;">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title mb-0">实时数据流</h5>
+                                    <div class="d-flex align-items-center">
+                                        <span class="status-indicator status-online"></span>
+                                        <span class="me-3">实时更新中</span>
+                                        <button class="btn btn-sm btn-outline-primary" id="pauseStream">
+                                            <i class="fas fa-pause"></i> 暂停
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>时间</th>
+                                                    <th>标题</th>
+                                                    <th>来源</th>
+                                                    <th>风险评分</th>
+                                                    <th>情感</th>
+                                                    <th>操作</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="realTimeData">
+                                                <!-- 实时数据将在这里显示 -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 智能分析页面 -->
+                <div id="tab-analysis" class="tab-content" style="display: none;">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">热点话题</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="topicCloud">
+                                        <!-- 话题云图 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">关键实体</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="keyEntities">
+                                        <!-- 关键实体列表 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 风险预警页面 -->
+                <div id="tab-alerts" class="tab-content" style="display: none;">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">预警管理</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-3">
+                                            <div class="card stat-card danger">
+                                                <div class="card-body text-center">
+                                                    <h2 class="mb-1" id="criticalAlerts">5</h2>
+                                                    <p class="mb-0">严重预警</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card stat-card warning">
+                                                <div class="card-body text-center">
+                                                    <h2 class="mb-1" id="highAlerts">12</h2>
+                                                    <p class="mb-0">高风险</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card stat-card">
+                                                <div class="card-body text-center">
+                                                    <h2 class="mb-1" id="mediumAlerts">28</h2>
+                                                    <p class="mb-0">中等风险</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card stat-card success">
+                                                <div class="card-body text-center">
+                                                    <h2 class="mb-1" id="lowAlerts">43</h2>
+                                                    <p class="mb-0">低风险</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>级别</th>
+                                                    <th>标题</th>
+                                                    <th>时间</th>
+                                                    <th>状态</th>
+                                                    <th>操作</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="alertsTable">
+                                                <!-- 预警列表 -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 全局变量
+        let charts = {};
+        let currentTab = 'overview';
+        let isStreamPaused = false;
+        let updateInterval;
+
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            initializeNetwork();
+            loadInitialData();
+            setupEventListeners();
+            startRealTimeUpdates();
+        });
+
+        // 初始化图表
+        function initializeCharts() {
+            // 风险趋势图
+            const riskTrendCtx = document.getElementById('riskTrendChart').getContext('2d');
+            charts.riskTrend = new Chart(riskTrendCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: '风险评分',
+                        data: [],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1
+                        }
+                    }
+                }
+            });
+
+            // 情感分布图
+            const sentimentCtx = document.getElementById('sentimentChart').getContext('2d');
+            charts.sentiment = new Chart(sentimentCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['正面', '中性', '负面'],
+                    datasets: [{
+                        data: [30, 50, 20],
+                        backgroundColor: ['#10b981', '#6b7280', '#ef4444']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // 数据源统计图
+            const sourceCtx = document.getElementById('sourceChart').getContext('2d');
+            charts.source = new Chart(sourceCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['新浪财经', '人民网', '微博', '上交所'],
+                    datasets: [{
+                        label: '文章数量',
+                        data: [450, 320, 280, 150],
+                        backgroundColor: '#3b82f6'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // 初始化网络图
+        function initializeNetwork() {
+            const container = document.getElementById('networkGraph');
+            
+            // 模拟关系数据
+            const nodes = new vis.DataSet([
+                {id: 1, label: '某大型企业', group: 'company'},
+                {id: 2, label: '张总', group: 'person'},
+                {id: 3, label: '财务部门', group: 'department'},
+                {id: 4, label: '投资项目A', group: 'project'},
+                {id: 5, label: '合作伙伴B', group: 'company'},
+                {id: 6, label: '监管机构', group: 'organization'}
+            ]);
+
+            const edges = new vis.DataSet([
+                {from: 1, to: 2, label: '管理关系'},
+                {from: 1, to: 3, label: '组织关系'},
+                {from: 1, to: 4, label: '投资关系'},
+                {from: 1, to: 5, label: '合作关系'},
+                {from: 6, to: 1, label: '监管关系'}
+            ]);
+
+            const data = { nodes: nodes, edges: edges };
+            const options = {
+                groups: {
+                    company: {color: {background: '#3b82f6', border: '#1e40af'}},
+                    person: {color: {background: '#10b981', border: '#047857'}},
+                    department: {color: {background: '#f59e0b', border: '#d97706'}},
+                    project: {color: {background: '#8b5cf6', border: '#7c3aed'}},
+                    organization: {color: {background: '#ef4444', border: '#dc2626'}}
+                },
+                physics: {
+                    stabilization: false
+                }
+            };
+
+            new vis.Network(container, data, options);
+        }
+
+        // 加载初始数据
+        function loadInitialData() {
+            // 生成模拟的风险趋势数据
+            const labels = [];
+            const data = [];
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString());
+                data.push(Math.random() * 0.8 + 0.1);
+            }
+            
+            charts.riskTrend.data.labels = labels;
+            charts.riskTrend.data.datasets[0].data = data;
+            charts.riskTrend.update();
+
+            // 加载最新预警
+            loadLatestAlerts();
+            
+            // 加载预警表格
+            loadAlertsTable();
+        }
+
+        // 加载最新预警
+        function loadLatestAlerts() {
+            const alertsContainer = document.getElementById('latestAlerts');
+            const alerts = [
+                {
+                    level: 'high',
+                    title: '某公司财务数据异常',
+                    time: '2分钟前',
+                    score: 0.85
+                },
+                {
+                    level: 'medium',
+                    title: '行业政策变化影响',
+                    time: '15分钟前',
+                    score: 0.65
+                },
+                {
+                    level: 'low',
+                    title: '舆情热度上升',
+                    time: '1小时前',
+                    score: 0.45
+                }
+            ];
+
+            alertsContainer.innerHTML = alerts.map(alert => `
+                <div class="alert-item ${alert.level} card p-3 mb-2">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">${alert.title}</h6>
+                            <small class="text-muted">${alert.time}</small>
+                        </div>
+                        <span class="badge bg-${alert.level === 'high' ? 'danger' : alert.level === 'medium' ? 'warning' : 'success'}">
+                            ${alert.score}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 加载预警表格
+        function loadAlertsTable() {
+            const tbody = document.getElementById('alertsTable');
+            const alerts = [
+                {
+                    level: 'critical',
+                    title: '重大财务风险预警',
+                    time: '2024-03-20 14:30',
+                    status: '待处理'
+                },
+                {
+                    level: 'high',
+                    title: '负面舆情集中爆发',
+                    time: '2024-03-20 13:15',
+                    status: '处理中'
+                },
+                {
+                    level: 'medium',
+                    title: '股价异常波动',
+                    time: '2024-03-20 12:00',
+                    status: '已处理'
+                }
+            ];
+
+            tbody.innerHTML = alerts.map(alert => `
+                <tr>
+                    <td>
+                        <span class="badge bg-${alert.level === 'critical' ? 'danger' : alert.level === 'high' ? 'warning' : 'primary'}">
+                            ${alert.level.toUpperCase()}
+                        </span>
+                    </td>
+                    <td>${alert.title}</td>
+                    <td>${alert.time}</td>
+                    <td>
+                        <span class="badge bg-${alert.status === '待处理' ? 'danger' : alert.status === '处理中' ? 'warning' : 'success'}">
+                            ${alert.status}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">详情</button>
+                        <button class="btn btn-sm btn-outline-success">处理</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 标签页切换
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tab = this.dataset.tab;
+                    switchTab(tab);
+                });
+            });
+
+            // 时间周期切换
+            document.querySelectorAll('[data-period]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-period]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    updateRiskTrend(this.dataset.period);
+                });
+            });
+
+            // 暂停/继续实时流
+            document.getElementById('pauseStream').addEventListener('click', function() {
+                isStreamPaused = !isStreamPaused;
+                this.innerHTML = isStreamPaused ? 
+                    '<i class="fas fa-play"></i> 继续' : 
+                    '<i class="fas fa-pause"></i> 暂停';
+            });
+        }
+
+        // 切换标签页
+        function switchTab(tab) {
+            // 隐藏所有标签页内容
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // 显示选中的标签页
+            document.getElementById(`tab-${tab}`).style.display = 'block';
+            
+            // 更新导航状态
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+            
+            currentTab = tab;
+        }
+
+        // 更新风险趋势
+        function updateRiskTrend(period) {
+            const days = period === '7d' ? 7 : period === '30d' ? 30 : 90;
+            const labels = [];
+            const data = [];
+            
+            for (let i = days - 1; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString());
+                data.push(Math.random() * 0.8 + 0.1);
+            }
+            
+            charts.riskTrend.data.labels = labels;
+            charts.riskTrend.data.datasets[0].data = data;
+            charts.riskTrend.update();
+        }
+
+        // 开始实时更新
+        function startRealTimeUpdates() {
+            updateInterval = setInterval(() => {
+                if (!isStreamPaused) {
+                    updateRealTimeData();
+                    updateStatistics();
+                }
+            }, 5000); // 每5秒更新一次
+        }
+
+        // 更新实时数据
+        function updateRealTimeData() {
+            const tbody = document.getElementById('realTimeData');
+            if (!tbody) return;
+
+            // 生成新的模拟数据
+            const newData = {
+                time: new Date().toLocaleTimeString(),
+                title: generateRandomTitle(),
+                source: ['新浪财经', '人民网', '微博', '上交所'][Math.floor(Math.random() * 4)],
+                risk: (Math.random() * 0.8 + 0.1).toFixed(2),
+                sentiment: ['正面', '中性', '负面'][Math.floor(Math.random() * 3)]
+            };
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${newData.time}</td>
+                <td>${newData.title}</td>
+                <td>${newData.source}</td>
+                <td>
+                    <span class="badge bg-${newData.risk > 0.7 ? 'danger' : newData.risk > 0.4 ? 'warning' : 'success'}">
+                        ${newData.risk}
+                    </span>
+                </td>
+                <td>
+                    <span class="badge bg-${newData.sentiment === '正面' ? 'success' : newData.sentiment === '负面' ? 'danger' : 'secondary'}">
+                        ${newData.sentiment}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary">查看</button>
+                </td>
+            `;
+
+            tbody.insertBefore(row, tbody.firstChild);
+            
+            // 保持最多20行数据
+            while (tbody.children.length > 20) {
+                tbody.removeChild(tbody.lastChild);
+            }
+        }
+
+        // 更新统计数据
+        function updateStatistics() {
+            document.getElementById('todayArticles').textContent = 
+                (parseInt(document.getElementById('todayArticles').textContent.replace(',', '')) + Math.floor(Math.random() * 5))
+                .toLocaleString();
+            
+            const avgRisk = (Math.random() * 0.6 + 0.2).toFixed(2);
+            document.getElementById('avgRisk').textContent = avgRisk;
+        }
+
+        // 生成随机标题
+        function generateRandomTitle() {
+            const templates = [
+                '某公司发布季度财报，业绩超预期',
+                '行业龙头企业宣布重大投资计划',
+                '监管部门发布新政策，影响多个行业',
+                '上市公司高管变动，引发市场关注',
+                '重要合作协议签署，股价大幅上涨',
+                '产品质量问题曝光，企业紧急回应'
+            ];
+            return templates[Math.floor(Math.random() * templates.length)];
+        }
+
+        // 页面卸载时清理定时器
+        window.addEventListener('beforeunload', function() {
+            if (updateInterval) {
+                clearInterval(updateInterval);
+            }
+        });
+    </script>
+</body>
+</html>

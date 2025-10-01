@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI分析结果批注系统 - 演示版</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>AI分析结果批注系统</h1>
+            <div class="controls">
+                <button id="uploadBtn" class="upload-btn">上传文本</button>
+                <button id="toggleAnnotations" class="toggle-btn">隐藏批注</button>
+                <select id="filterType" class="filter-select">
+                    <option value="all">所有类型</option>
+                    <option value="grammar">语法建议</option>
+                    <option value="logic">逻辑分析</option>
+                    <option value="summary">内容摘要</option>
+                    <option value="fact">事实核查</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- 文本上传模态框 -->
+        <div id="uploadModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>上传分析文本</h2>
+                    <button id="closeModal" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="upload-tabs">
+                        <button class="tab-btn active" data-tab="text">文本输入</button>
+                        <button class="tab-btn" data-tab="file">文件上传</button>
+                    </div>
+                    
+                    <div id="textTab" class="tab-content active">
+                        <textarea id="textInput" placeholder="请按照以下 JSON 格式输入文本：
+
+{
+  &quot;title&quot;: &quot;文章标题&quot;,
+  &quot;content&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;text&quot;: &quot;第一段落的内容...&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;text&quot;: &quot;第二段落的内容...&quot;
+    }
+  ],
+  &quot;annotations&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: &quot;summary&quot;,
+      &quot;content&quot;: &quot;这是对第一段的摘要分析...&quot;,
+      &quot;targetContentId&quot;: 1,
+      &quot;targetText&quot;: &quot;特定的高亮文字片段&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: &quot;logic&quot;,
+      &quot;content&quot;: &quot;这是逻辑分析...&quot;,
+      &quot;targetContentId&quot;: 2,
+      &quot;targetText&quot;: &quot;需要分析的具体文字&quot;
+    }
+  ]
+}
+
+支持的批注类型: summary, logic, grammar, fact"></textarea>
+                    </div>
+                    
+                    <div id="fileTab" class="tab-content">
+                        <div class="file-upload-area">
+                            <input type="file" id="fileInput" accept=".txt,.md" style="display: none;">
+                            <div class="file-drop-zone" id="fileDropZone">
+                                <p>点击选择文件或拖拽文件到此处</p>
+                                <p class="file-hint">支持 .txt, .md 格式</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="processBtn" class="process-btn">处理文本</button>
+                    <button id="cancelBtn" class="cancel-btn">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <div class="content-area">
+                <div class="article-section">
+                    <h2>原文内容</h2>
+                    <div class="article-content" id="articleContent">
+                        <h3>人工智能在教育领域的应用与挑战</h3>
+                        
+                        <p class="highlighted" data-annotation="1">
+                            人工智能（AI）技术正在迅速改变教育领域的面貌，为学习和教学带来了前所未有的机遇。
+                        </p>
+                        
+                        <p>
+                            <span class="highlighted" data-annotation="2">通过个性化学习系统，AI能够根据每个学生的学习进度、能力和兴趣，提供定制化的学习内容和路径。</span>
+                            这种技术不仅提高了学习效率，还能帮助教师更好地了解学生的学习状况。
+                        </p>
+                        
+                        <p class="highlighted" data-annotation="3">
+                            然而，AI在教育中的应用也面临着诸多挑战。首先是技术成本问题，许多学校缺乏足够的资金来购买和维护先进的AI系统。
+                        </p>
+                        
+                        <p>
+                            其次，<span class="highlighted" data-annotation="4">教师需要接受专门的培训来学会使用这些新技术</span>，这需要大量的时间和资源投入。
+                            此外，<span class="highlighted" data-annotation="5">学生数据的隐私保护也是一个重要考虑因素</span>。
+                        </p>
+                        
+                        <p class="highlighted" data-annotation="6">
+                            尽管存在这些挑战，但AI在教育领域的潜力巨大。未来，我们可能会看到更多智能化的教学工具和平台，为教育带来革命性的变化。
+                        </p>
+                        
+                        <p>
+                            <span class="highlighted" data-annotation="7">教育工作者和技术开发者需要密切合作，确保AI技术能够真正服务于教育目标，而不是简单地追求技术创新。</span>
+                            只有这样，AI才能真正成为提升教育质量的有力工具。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="annotations-section">
+                    <h2>AI分析批注</h2>
+                    <div class="annotations-container" id="annotationsContainer">
+                        
+                        <div class="annotation-card" data-id="1" data-type="summary">
+                            <div class="annotation-header">
+                                <span class="annotation-type summary">内容摘要</span>
+                                <button class="copy-btn" title="复制批注">📋</button>
+                            </div>
+                            <div class="annotation-content">
+                                <strong>核心观点识别：</strong>这是文章的开篇段落，明确了AI在教育领域的积极影响，为后续讨论奠定了基调。使用了"前所未有"这样的强调词汇，体现了作者对AI技术的乐观态度。
+                            </div>
+                        </div>
+                        
+                        <div class="annotation-card" data-id="2" data-type="logic">
+                            <div class="annotation-header">
+                                <span class="annotation-type logic">逻辑分析</span>
+                                <button class="copy-btn" title="复制批注">📋</button>
+                            </div>
+                            <div class="annotation-content">
+                                <strong>论证结构：</strong>这句话提供了具体的例证来支撑前面的观点。从"个性化学习"到"定制化内容"，逻辑链条清晰，但建议补充更多实际案例来增强说服力。
+                            </div>
+                        </div>
+                        
+                        <div class="annotation-card" data-id="3" data-type="logic">
+                            <div class="annotation-header">
+                                <span class="annotation-type logic">逻辑分析</span>
+                                <button class="copy-btn" title="复制批注">📋</button>
+                            </div>
+                            <div class="annotation-content">
+                                <strong>转折处理：</strong>使用"然而"进行转折，从积极面转向挑战面，文章结构平衡。"首先"表明后续还有其他挑战，逻辑层次分明。
+                            </div>
+                        </div>
+                        
+                        <div class="annotation-card" data-id="4" data-type="fact">
+                            <div class="annotation-header">
+                                <span class="annotation-type fact">事实核查</span>
+                                <button class="copy-btn" title="复制批注">📋</button>
+                            </div>
+                            <div class="annotation-content">
+                                <strong>事实准确性：</strong>教师培训确实是AI教育应用的重要挑战。建议补充具体的培训时长数据或成本估算，以增强论述的可信度。
+                            </div>
+                        </div>
+                        
+                        <div class="annotation-card" data-id="5" data-type="fact">
+                            <div class="annotation-header">
+                                <span class="annotation-type fact">事实核查</span>
+                                <button class="copy-btn" title="复制批注">📋</button>
+                            </div>
+                            <div class="annotation-content">
+                                <strong>重要议题：</strong>数据隐私是AI教育应用的核心问题。建议引用相关的法规政策（如GDPR、儿童在线隐私保护法）来支撑这一观点。
+                            </div>
+                        </div>
+                        
+                        <div class="annotation-card" data-id="6" data-type="grammar">
+                            <div class="annotation-header">
+                                <span class="annotation-type grammar">语法建议</span>
+                                <button class="copy-btn" title="复制批注">📋</button>
+                            </div>
+                            <div class="annotation-content">
+                                <strong>表达优化：</strong>"潜力巨大"是较为口语化的表达，建议改为"具有巨大的发展潜力"或"展现出广阔的应用前景"，使语言更加正式。
+                            </div>
+                        </div>
+                        
+                        <div class="annotation-card" data-id="7" data-type="summary">
+                            <div class="annotation-header">
+                                <span class="annotation-type summary">内容摘要</span>
+                                <button class="copy-btn" title="复制批注">📋</button>
+                            </div>
+                            <div class="annotation-content">
+                                <strong>总结要点：</strong>这是文章的结尾段落，强调了跨领域合作的重要性。建议在此基础上提出更具体的行动建议或未来展望，使结论更有力。
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

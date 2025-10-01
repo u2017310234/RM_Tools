@@ -1,0 +1,165 @@
+{
+  "ofac_sources": [
+    {
+      "name": "OFAC SDN List",
+      "url": "https://www.treasury.gov/ofac/downloads/sdn.xml",
+      "type": "xml",
+      "category": "sanctions_list",
+      "enabled": true,
+      "update_interval": 3600,
+      "timeout": 60,
+      "priority": "critical",
+      "description": "US OFAC Specially Designated Nationals List"
+    },
+    {
+      "name": "OFAC Consolidated List",
+      "url": "https://www.treasury.gov/ofac/downloads/consolidated/consolidated.xml",
+      "type": "xml",
+      "category": "sanctions_list",
+      "enabled": true,
+      "update_interval": 3600,
+      "timeout": 60,
+      "priority": "critical",
+      "description": "OFAC Consolidated Sanctions List"
+    },
+    {
+      "name": "OFAC Press Releases",
+      "url": "https://home.treasury.gov/news/press-releases",
+      "type": "rss",
+      "category": "announcements",
+      "enabled": true,
+      "update_interval": 1800,
+      "timeout": 30,
+      "priority": "high",
+      "keywords": ["sanctions", "OFAC", "designation", "enforcement"]
+    }
+  ],
+  "un_sources": [
+    {
+      "name": "UN Security Council Sanctions List",
+      "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+      "type": "xml",
+      "category": "sanctions_list",
+      "enabled": true,
+      "update_interval": 7200,
+      "timeout": 60,
+      "priority": "critical",
+      "description": "UN Security Council Consolidated List"
+    },
+    {
+      "name": "UN Sanctions Committee Updates",
+      "url": "https://www.un.org/securitycouncil/sanctions/information",
+      "type": "html",
+      "category": "announcements",
+      "enabled": true,
+      "update_interval": 3600,
+      "timeout": 30,
+      "priority": "high"
+    }
+  ],
+  "eu_sources": [
+    {
+      "name": "EU Consolidated Sanctions List",
+      "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList/content",
+      "type": "xml",
+      "category": "sanctions_list",
+      "enabled": true,
+      "update_interval": 7200,
+      "timeout": 60,
+      "priority": "critical",
+      "description": "EU Consolidated List of Sanctioned Entities"
+    },
+    {
+      "name": "EU Council Press Releases",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/",
+      "type": "rss",
+      "category": "announcements",
+      "enabled": true,
+      "update_interval": 1800,
+      "timeout": 30,
+      "priority": "high",
+      "keywords": ["sanctions", "restrictive measures", "listing"]
+    }
+  ],
+  "uk_sources": [
+    {
+      "name": "UK HM Treasury Sanctions List",
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/current/UK_Sanctions_List.csv",
+      "type": "csv",
+      "category": "sanctions_list",
+      "enabled": true,
+      "update_interval": 7200,
+      "timeout": 60,
+      "priority": "critical",
+      "description": "UK HM Treasury Consolidated List"
+    },
+    {
+      "name": "UK OFSI Updates",
+      "url": "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation",
+      "type": "html",
+      "category": "announcements",
+      "enabled": true,
+      "update_interval": 3600,
+      "timeout": 30,
+      "priority": "high"
+    }
+  ],
+  "other_jurisdictions": [
+    {
+      "name": "Canada OSFI List",
+      "url": "https://www.osfi-bsif.gc.ca/en/supervision/sanctions",
+      "type": "html",
+      "category": "sanctions_list",
+      "enabled": true,
+      "update_interval": 86400,
+      "timeout": 30,
+      "priority": "medium"
+    },
+    {
+      "name": "Australia DFAT Sanctions",
+      "url": "https://www.dfat.gov.au/international-relations/security/sanctions/consolidated-list",
+      "type": "html",
+      "category": "sanctions_list",
+      "enabled": true,
+      "update_interval": 86400,
+      "timeout": 30,
+      "priority": "medium"
+    },
+    {
+      "name": "Japan METI Sanctions",
+      "url": "https://www.meti.go.jp/policy/external_economy/trade_control/boekikanri.html",
+      "type": "html",
+      "category": "sanctions_list",
+      "enabled": true,
+      "update_interval": 86400,
+      "timeout": 30,
+      "priority": "medium"
+    }
+  ],
+  "collection_settings": {
+    "concurrent_requests": 3,
+    "request_timeout": 60,
+    "retry_count": 3,
+    "retry_delay": 10,
+    "user_agent": "SanctionsComplianceBot/1.0",
+    "rate_limit": {
+      "requests_per_minute": 30,
+      "burst_limit": 10
+    },
+    "data_validation": {
+      "required_fields": ["name", "type", "date_added"],
+      "field_mapping": {
+        "first_name": "firstName",
+        "last_name": "lastName",
+        "entity_name": "name",
+        "country": "country",
+        "date_of_birth": "dateOfBirth"
+      }
+    },
+    "deduplication": {
+      "enabled": true,
+      "match_threshold": 0.85,
+      "fields_to_compare": ["name", "aliases", "addresses"]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "system": {
+    "name": "舆情监控与风险预警系统",
+    "version": "1.0.0",
+    "update_interval": 300,
+    "max_articles_cache": 1000,
+    "timezone": "Asia/Shanghai"
+  },
+  "web_server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "debug": false,
+    "cors_enabled": true,
+    "static_files_path": "visualization"
+  },
+  "data_retention": {
+    "articles_days": 30,
+    "alerts_days": 90,
+    "analytics_days": 365,
+    "cleanup_interval_hours": 24
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file_path": "logs/system.log",
+    "max_file_size": "10MB",
+    "backup_count": 5
+  },
+  "performance": {
+    "max_concurrent_requests": 100,
+    "request_timeout": 30,
+    "batch_size": 50,
+    "worker_threads": 4
+  },
+  "security": {
+    "api_key_required": false,
+    "rate_limit_per_minute": 60,
+    "allowed_origins": ["*"],
+    "ssl_enabled": false
+  }
+}

@@ -1,0 +1,134 @@
+2025-09-25 13:47:54,643 - __main__ - INFO - Starting full monitoring cycle...
+2025-09-25 13:47:54,643 - __main__ - INFO - Initializing Sanctions Compliance Monitor...
+2025-09-25 13:47:54,647 - analysis.text_analyzer - WARNING - English NLP model not found, using basic tokenization
+2025-09-25 13:47:54,648 - analysis.text_analyzer - WARNING - Chinese NLP model not found, using jieba for Chinese
+2025-09-25 13:47:54,648 - risk_assessment.risk_evaluator - WARNING - Failed to load weights config, using defaults: [Errno 2] No such file or directory: 'config/risk_weights.json'
+2025-09-25 13:47:54,652 - __main__ - INFO - All components initialized successfully
+2025-09-25 13:47:54,652 - __main__ - INFO - Starting data collection...
+2025-09-25 13:47:54,653 - data_collection.sanctions_collector - INFO - Collecting OFAC sanctions data...
+2025-09-25 13:48:10,695 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC SDN List
+2025-09-25 13:48:20,622 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC Consolidated List
+2025-09-25 13:48:20,622 - data_collection.sanctions_collector - INFO - Collecting UN sanctions data...
+2025-09-25 13:48:24,995 - data_collection.sanctions_collector - INFO - Collected 879 entries from UN Security Council Sanctions List
+2025-09-25 13:48:24,995 - data_collection.sanctions_collector - INFO - Collecting EU sanctions data...
+2025-09-25 13:48:29,494 - data_collection.sanctions_collector - ERROR - Failed to collect from EU Consolidated Sanctions List: HTTP 403: Forbidden
+2025-09-25 13:48:29,494 - data_collection.sanctions_collector - INFO - Collecting UK sanctions data...
+2025-09-25 13:48:30,242 - data_collection.sanctions_collector - ERROR - Failed to collect from UK HM Treasury Sanctions List: HTTP 404: Not Found
+2025-09-25 13:48:30,243 - data_collection.sanctions_collector - INFO - Collected 878 unique sanctions entries
+2025-09-25 13:48:30,244 - __main__ - INFO - Collected 878 sanctions entries
+2025-09-25 13:48:30,245 - __main__ - INFO - Starting data analysis...
+2025-09-25 13:48:30,245 - analysis.text_analyzer - INFO - Analyzed 0 texts
+2025-09-25 13:48:30,245 - __main__ - INFO - Analyzed 0 texts
+2025-09-25 13:48:30,245 - __main__ - INFO - Generating alerts...
+2025-09-25 13:48:30,245 - __main__ - INFO - Generated 0 alerts, sent 0 notifications
+2025-09-25 13:48:30,245 - __main__ - INFO - Generating report in html format...
+2025-09-25 13:48:30,260 - __main__ - ERROR - Failed to generate report: 'summary' is undefined
+2025-09-25 13:48:30,260 - __main__ - ERROR - Full monitoring cycle failed: 'summary' is undefined
+2025-09-26 12:23:20,312 - __main__ - INFO - Starting full monitoring cycle...
+2025-09-26 12:23:20,312 - __main__ - INFO - Initializing Sanctions Compliance Monitor...
+2025-09-26 12:23:20,313 - analysis.text_analyzer - WARNING - English NLP model not found, using basic tokenization
+2025-09-26 12:23:20,314 - analysis.text_analyzer - WARNING - Chinese NLP model not found, using jieba for Chinese
+2025-09-26 12:23:20,314 - risk_assessment.risk_evaluator - WARNING - Failed to load weights config, using defaults: [Errno 2] No such file or directory: 'config/risk_weights.json'
+2025-09-26 12:23:20,315 - __main__ - INFO - All components initialized successfully
+2025-09-26 12:23:20,315 - __main__ - INFO - Starting data collection...
+2025-09-26 12:23:20,315 - data_collection.sanctions_collector - INFO - Collecting OFAC sanctions data...
+2025-09-26 12:23:33,760 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC SDN List
+2025-09-26 12:23:43,686 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC Consolidated List
+2025-09-26 12:23:43,687 - data_collection.sanctions_collector - INFO - Collecting UN sanctions data...
+2025-09-26 12:23:48,271 - data_collection.sanctions_collector - INFO - Collected 879 entries from UN Security Council Sanctions List
+2025-09-26 12:23:48,271 - data_collection.sanctions_collector - INFO - Collecting EU sanctions data...
+2025-09-26 12:23:48,780 - data_collection.sanctions_collector - ERROR - Failed to collect from EU Consolidated Sanctions List: HTTP 403: Forbidden
+2025-09-26 12:23:48,781 - data_collection.sanctions_collector - INFO - Collecting UK sanctions data...
+2025-09-26 12:23:49,596 - data_collection.sanctions_collector - ERROR - Failed to collect from UK HM Treasury Sanctions List: HTTP 404: Not Found
+2025-09-26 12:23:49,597 - data_collection.sanctions_collector - INFO - Collected 878 unique sanctions entries
+2025-09-26 12:23:49,598 - __main__ - INFO - Collected 878 sanctions entries
+2025-09-26 12:23:49,599 - __main__ - ERROR - Failed to collect news data: 'list' object has no attribute 'get'
+2025-09-26 12:23:49,599 - __main__ - INFO - Starting data analysis...
+2025-09-26 12:23:49,600 - analysis.text_analyzer - INFO - Analyzed 0 texts
+2025-09-26 12:23:49,600 - __main__ - INFO - Analyzed 0 texts
+2025-09-26 12:23:49,600 - __main__ - INFO - Generating alerts...
+2025-09-26 12:23:49,600 - __main__ - INFO - Generated 0 alerts, sent 0 notifications
+2025-09-26 12:23:49,600 - __main__ - INFO - Generating report in html format...
+2025-09-26 12:23:49,616 - __main__ - ERROR - Failed to generate report: 'stats' is undefined
+2025-09-26 12:23:49,616 - __main__ - ERROR - Full monitoring cycle failed: 'stats' is undefined
+2025-09-26 12:26:42,823 - __main__ - INFO - Starting full monitoring cycle...
+2025-09-26 12:26:42,823 - __main__ - INFO - Initializing Sanctions Compliance Monitor...
+2025-09-26 12:26:42,825 - analysis.text_analyzer - WARNING - English NLP model not found, using basic tokenization
+2025-09-26 12:26:42,826 - analysis.text_analyzer - WARNING - Chinese NLP model not found, using jieba for Chinese
+2025-09-26 12:26:42,826 - risk_assessment.risk_evaluator - WARNING - Failed to load weights config, using defaults: [Errno 2] No such file or directory: 'config/risk_weights.json'
+2025-09-26 12:26:42,827 - __main__ - INFO - All components initialized successfully
+2025-09-26 12:26:42,827 - __main__ - INFO - Starting data collection...
+2025-09-26 12:26:42,827 - data_collection.sanctions_collector - INFO - Collecting OFAC sanctions data...
+2025-09-26 12:26:56,992 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC SDN List
+2025-09-26 12:27:06,928 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC Consolidated List
+2025-09-26 12:27:06,928 - data_collection.sanctions_collector - INFO - Collecting UN sanctions data...
+2025-09-26 12:27:11,073 - data_collection.sanctions_collector - INFO - Collected 879 entries from UN Security Council Sanctions List
+2025-09-26 12:27:11,073 - data_collection.sanctions_collector - INFO - Collecting EU sanctions data...
+2025-09-26 12:27:11,882 - data_collection.sanctions_collector - ERROR - Failed to collect from EU Consolidated Sanctions List: HTTP 403: Forbidden
+2025-09-26 12:27:11,882 - data_collection.sanctions_collector - INFO - Collecting UK sanctions data...
+2025-09-26 12:27:12,622 - data_collection.sanctions_collector - ERROR - Failed to collect from UK HM Treasury Sanctions List: HTTP 404: Not Found
+2025-09-26 12:27:12,623 - data_collection.sanctions_collector - INFO - Collected 878 unique sanctions entries
+2025-09-26 12:27:12,624 - __main__ - INFO - Collected 878 sanctions entries
+2025-09-26 12:27:12,625 - data_collection.news_collector - INFO - Collecting news from reuters_finance
+2025-09-26 12:27:12,902 - data_collection.news_collector - ERROR - Failed to collect RSS from reuters_finance: Cannot connect to host feeds.reuters.com:443 ssl:default [Name or service not known]
+2025-09-26 12:27:12,902 - data_collection.news_collector - INFO - Collected 0 articles from reuters_finance
+2025-09-26 12:27:14,903 - data_collection.news_collector - INFO - Collecting news from bloomberg_politics
+2025-09-26 12:27:16,819 - data_collection.news_collector - INFO - Collected 1 articles from bloomberg_politics
+2025-09-26 12:27:18,822 - data_collection.news_collector - INFO - Collecting news from reuters_world
+2025-09-26 12:27:18,916 - data_collection.news_collector - ERROR - Failed to collect RSS from reuters_world: Cannot connect to host feeds.reuters.com:443 ssl:default [Name or service not known]
+2025-09-26 12:27:18,916 - data_collection.news_collector - INFO - Collected 0 articles from reuters_world
+2025-09-26 12:27:20,919 - data_collection.news_collector - INFO - Collecting news from ft_world
+2025-09-26 12:27:22,560 - data_collection.news_collector - INFO - Collected 1 articles from ft_world
+2025-09-26 12:27:24,561 - data_collection.news_collector - INFO - Collecting news from treasury_gov
+2025-09-26 12:27:26,261 - data_collection.news_collector - INFO - Collected 0 articles from treasury_gov
+2025-09-26 12:27:28,264 - __main__ - INFO - Collected 2 news articles
+2025-09-26 12:27:28,265 - __main__ - INFO - Starting data analysis...
+2025-09-26 12:27:28,267 - analysis.text_analyzer - INFO - Analyzed 2 texts
+2025-09-26 12:27:28,267 - __main__ - INFO - Analyzed 2 texts
+2025-09-26 12:27:28,267 - __main__ - INFO - Generating alerts...
+2025-09-26 12:27:28,268 - __main__ - INFO - Generated 0 alerts, sent 0 notifications
+2025-09-26 12:27:28,268 - __main__ - INFO - Generating report in html format...
+2025-09-26 12:27:28,282 - __main__ - ERROR - Failed to generate report: 'stats' is undefined
+2025-09-26 12:27:28,282 - __main__ - ERROR - Full monitoring cycle failed: 'stats' is undefined
+2025-09-26 12:28:47,950 - __main__ - INFO - Starting full monitoring cycle...
+2025-09-26 12:28:47,950 - __main__ - INFO - Initializing Sanctions Compliance Monitor...
+2025-09-26 12:28:47,951 - analysis.text_analyzer - WARNING - English NLP model not found, using basic tokenization
+2025-09-26 12:28:47,951 - analysis.text_analyzer - WARNING - Chinese NLP model not found, using jieba for Chinese
+2025-09-26 12:28:47,952 - risk_assessment.risk_evaluator - WARNING - Failed to load weights config, using defaults: [Errno 2] No such file or directory: 'config/risk_weights.json'
+2025-09-26 12:28:47,952 - __main__ - INFO - All components initialized successfully
+2025-09-26 12:28:47,953 - __main__ - INFO - Starting data collection...
+2025-09-26 12:28:47,953 - data_collection.sanctions_collector - INFO - Collecting OFAC sanctions data...
+2025-09-26 12:29:01,502 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC SDN List
+2025-09-26 12:29:13,360 - data_collection.sanctions_collector - INFO - Collected 0 entries from OFAC Consolidated List
+2025-09-26 12:29:13,361 - data_collection.sanctions_collector - INFO - Collecting UN sanctions data...
+2025-09-26 12:29:17,517 - data_collection.sanctions_collector - INFO - Collected 879 entries from UN Security Council Sanctions List
+2025-09-26 12:29:17,517 - data_collection.sanctions_collector - INFO - Collecting EU sanctions data...
+2025-09-26 12:29:18,320 - data_collection.sanctions_collector - ERROR - Failed to collect from EU Consolidated Sanctions List: HTTP 403: Forbidden
+2025-09-26 12:29:18,320 - data_collection.sanctions_collector - INFO - Collecting UK sanctions data...
+2025-09-26 12:29:19,012 - data_collection.sanctions_collector - ERROR - Failed to collect from UK HM Treasury Sanctions List: HTTP 404: Not Found
+2025-09-26 12:29:19,012 - data_collection.sanctions_collector - INFO - Collected 878 unique sanctions entries
+2025-09-26 12:29:19,013 - __main__ - INFO - Collected 878 sanctions entries
+2025-09-26 12:29:19,015 - data_collection.news_collector - INFO - Collecting news from reuters_finance
+2025-09-26 12:29:19,026 - data_collection.news_collector - ERROR - Failed to collect RSS from reuters_finance: Cannot connect to host feeds.reuters.com:443 ssl:default [Name or service not known]
+2025-09-26 12:29:19,027 - data_collection.news_collector - INFO - Collected 0 articles from reuters_finance
+2025-09-26 12:29:21,029 - data_collection.news_collector - INFO - Collecting news from bloomberg_politics
+2025-09-26 12:29:23,155 - data_collection.news_collector - INFO - Collected 1 articles from bloomberg_politics
+2025-09-26 12:29:25,157 - data_collection.news_collector - INFO - Collecting news from reuters_world
+2025-09-26 12:29:25,201 - data_collection.news_collector - ERROR - Failed to collect RSS from reuters_world: Cannot connect to host feeds.reuters.com:443 ssl:default [Name or service not known]
+2025-09-26 12:29:25,202 - data_collection.news_collector - INFO - Collected 0 articles from reuters_world
+2025-09-26 12:29:27,204 - data_collection.news_collector - INFO - Collecting news from ft_world
+2025-09-26 12:29:29,178 - data_collection.news_collector - INFO - Collected 1 articles from ft_world
+2025-09-26 12:29:31,180 - data_collection.news_collector - INFO - Collecting news from treasury_gov
+2025-09-26 12:29:31,523 - data_collection.news_collector - INFO - Collected 0 articles from treasury_gov
+2025-09-26 12:29:33,526 - __main__ - INFO - Collected 2 news articles
+2025-09-26 12:29:33,527 - __main__ - INFO - Starting data analysis...
+2025-09-26 12:29:33,531 - analysis.text_analyzer - INFO - Analyzed 2 texts
+2025-09-26 12:29:33,532 - __main__ - INFO - Analyzed 2 texts
+2025-09-26 12:29:33,533 - __main__ - INFO - Generating alerts...
+2025-09-26 12:29:33,534 - __main__ - INFO - Generated 0 alerts, sent 0 notifications
+2025-09-26 12:29:33,535 - __main__ - INFO - Generating report in html format...
+2025-09-26 12:29:33,565 - __main__ - INFO - Report saved to reports/sanctions_compliance_report_20250926_122933.html
+2025-09-26 12:29:33,589 - __main__ - INFO - Sanctions data saved to output/sanctions_data_20250926_122933.json
+2025-09-26 12:29:33,589 - __main__ - INFO - News data saved to output/news_data_20250926_122933.json
+2025-09-26 12:29:33,590 - __main__ - INFO - Analysis results saved to output/analysis_results_20250926_122933.json
+2025-09-26 12:29:33,590 - __main__ - INFO - Full monitoring cycle completed in 45.64 seconds
