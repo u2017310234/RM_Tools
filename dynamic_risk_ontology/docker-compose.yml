@@ -1,0 +1,176 @@
+version: '3.8'
+
+services:
+  # Neo4j 图数据库
+  neo4j:
+    image: neo4j:5.14-community
+    container_name: dro_neo4j
+    ports:
+      - "7474:7474"  # HTTP
+      - "7687:7687"  # Bolt
+    environment:
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD:-your_secure_password}
+      - NEO4J_dbms_memory_pagecache_size=1G
+      - NEO4J_dbms_memory_heap_initial__size=1G
+      - NEO4J_dbms_memory_heap_max__size=2G
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - ./ontology/schema.cypher:/var/lib/neo4j/import/schema.cypher
+    networks:
+      - dro_network
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "${NEO4J_PASSWORD:-your_secure_password}", "RETURN 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis 缓存和消息代理
+  redis:
+    image: redis:7-alpine
+    container_name: dro_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - dro_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # RabbitMQ 消息队列
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: dro_rabbitmq
+    ports:
+      - "5672:5672"   # AMQP
+      - "15672:15672" # Management UI
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - dro_network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI 应用服务
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: dro_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./api:/app/api
+      - ./ontology:/app/ontology
+      - ./common:/app/common
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - dro_network
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # 数据摄入服务
+  ingestion:
+    build:
+      context: .
+      dockerfile: Dockerfile.ingestion
+    container_name: dro_ingestion
+    env_file:
+      - .env
+    volumes:
+      - ./ingestion:/app/ingestion
+      - ./ontology:/app/ontology
+      - ./common:/app/common
+      - ./data/documents:/data/documents
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - dro_network
+    command: python -m ingestion.service
+
+  # Celery 推演引擎
+  inference:
+    build:
+      context: .
+      dockerfile: Dockerfile.inference
+    container_name: dro_inference
+    env_file:
+      - .env
+    volumes:
+      - ./inference:/app/inference
+      - ./ontology:/app/ontology
+      - ./common:/app/common
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - dro_network
+    command: celery -A inference.engine worker --loglevel=info --concurrency=4
+
+  # Celery Flower (监控界面)
+  flower:
+    image: mher/flower:2.0
+    container_name: dro_flower
+    ports:
+      - "5555:5555"
+    environment:
+      - CELERY_BROKER_URL=amqp://guest:guest@rabbitmq:5672/
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+    depends_on:
+      - rabbitmq
+      - redis
+    networks:
+      - dro_network
+
+  # 审核前端
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: dro_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    depends_on:
+      - api
+    networks:
+      - dro_network
+
+networks:
+  dro_network:
+    driver: bridge
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  redis_data:
+  rabbitmq_data:

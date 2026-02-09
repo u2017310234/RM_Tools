@@ -1,0 +1,29 @@
+{
+  "report_id": "2d682a19-890c-4c9e-9155-c98c3eaf2020",
+  "customer_id": "UNKNOWN_CUSTOMER",
+  "timestamp": "2025-11-03T13:28:32.525698",
+  "trigger_event_summary": "稳态科技今日发布公告，宣布失去对其重要子公司的控制权。该子公司主要从事核心业务板块运营。",
+  "playbook_used": "playbook_5_governance",
+  "risk_level": "High",
+  "analysis_summary": "监管立案调查可能导致高额罚款和融资困难，客户现金流承压严重。",
+  "detailed_reasoning": "根据SOP步骤执行的分析过程...",
+  "key_facts_found": [
+    "公司被监管机构立案调查（财务造假）",
+    "历史类似案例平均罚款5000万元",
+    "客户当前账上现金5000万元"
+  ],
+  "suggested_actions": [
+    "立即联系客户确认调查详情",
+    "评估交叉违约条款触发可能性",
+    "准备应急预案"
+  ],
+  "tools_used": [
+    "search_external_news",
+    "search_external_news",
+    "search_external_news",
+    "search_external_news",
+    "search_external_news"
+  ],
+  "execution_time_seconds": 0.01,
+  "confidence_score": 0.1
+}

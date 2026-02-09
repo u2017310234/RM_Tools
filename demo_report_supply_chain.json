@@ -1,0 +1,34 @@
+{
+  "report_id": "aa713ef3-dbc8-456b-adc2-065c13db8857",
+  "customer_id": "CUST_003",
+  "timestamp": "2026-01-22T07:53:51.163517",
+  "trigger_event_summary": "ZZ公司的主要芯片供应商A公司宣布因产能不足暂停对部分客户供货，ZZ公司在受影响名单中。",
+  "playbook_used": "playbook_3_supply_chain",
+  "risk_level": "High",
+  "analysis_summary": "监管立案调查可能导致高额罚款和融资困难，客户现金流承压严重。",
+  "detailed_reasoning": "根据SOP步骤执行的分析过程...",
+  "key_facts_found": [
+    "公司被监管机构立案调查（财务造假）",
+    "历史类似案例平均罚款5000万元",
+    "客户当前账上现金5000万元"
+  ],
+  "suggested_actions": [
+    "立即联系客户确认调查详情",
+    "评估交叉违约条款触发可能性",
+    "准备应急预案"
+  ],
+  "tools_used": [
+    "search_external_news",
+    "search_external_news",
+    "search_external_news",
+    "search_external_news",
+    "search_external_news",
+    "search_external_news",
+    "search_external_news",
+    "search_external_news",
+    "search_external_news",
+    "search_external_news"
+  ],
+  "execution_time_seconds": 0.01,
+  "confidence_score": 0.14285714285714285
+}

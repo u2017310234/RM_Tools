@@ -1,0 +1,28 @@
+# MCP Server Framework
+mcp>=1.0.0
+fastmcp>=0.1.0
+
+# Browser Automation (Agentic Navigation)
+browser-use>=0.1.0
+playwright>=1.40.0
+
+# Web Scraping & Content Extraction
+firecrawl-py>=1.0.0
+
+# LLM Integration
+langchain>=0.1.0
+langchain-openai>=0.1.0
+openai>=1.0.0
+
+# Environment & Configuration
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Async Support
+asyncio>=3.4.3
+aiohttp>=3.9.0
+
+# Utilities
+httpx>=0.25.0
+tenacity>=8.2.0

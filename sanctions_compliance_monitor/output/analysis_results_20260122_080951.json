@@ -1,0 +1,48 @@
+[
+  {
+    "text": "US Senator Richard Blumenthal is demanding answers from the Department of Homeland Security after whistle blowers disclosed a new policy that would let immigration agents forcibly enter homes without a judge’s warrant to carry out arrests.",
+    "language": "en",
+    "entities": [],
+    "sanctions_keywords": [],
+    "risk_score": 0.0,
+    "sentiment": "neutral",
+    "geographic_mentions": [],
+    "compliance_terms": [],
+    "summary": "内容概要: US Senator Richard Blumenthal is demanding answers from the Department of Homeland Security after whistle blowers disclosed a new policy that would let immigration agents forcibly enter homes without ...",
+    "timestamp": "2026-01-22T08:09:51.124423"
+  },
+  {
+    "text": "The State Department has instructed US diplomats to suggest President Donald Trump’s Board of Peace isn’t meant to replace the United Nations but is designed to complement it, according to people familiar with the matter.",
+    "language": "en",
+    "entities": [],
+    "sanctions_keywords": [
+      {
+        "keyword": "State Department",
+        "category": "entities",
+        "position": 4,
+        "length": 16,
+        "weight": 0.8
+      }
+    ],
+    "risk_score": 0.26,
+    "sentiment": "neutral",
+    "geographic_mentions": [],
+    "compliance_terms": [
+      "BO"
+    ],
+    "summary": "提及制裁相关术语: State Department | 内容概要: The State Department has instructed US diplomats to suggest President Donald Trump’s Board of Peace isn’t meant to replace the United Nations but is designed to complement it, according to people fami...",
+    "timestamp": "2026-01-22T08:09:51.124441"
+  },
+  {
+    "text": "JavaScript is disabled in your browser. Please enable JavaScript to proceed. A required part of this site couldn’t load. This may be due to a browser extension, network issues, or browser settings. Please check your connection, disable any ad blockers, or try using a different browser.",
+    "language": "en",
+    "entities": [],
+    "sanctions_keywords": [],
+    "risk_score": 0.0,
+    "sentiment": "positive",
+    "geographic_mentions": [],
+    "compliance_terms": [],
+    "summary": "内容概要: JavaScript is disabled in your browser. Please enable JavaScript to proceed. A required part of this site couldn’t load. This may be due to a browser extension, network issues, or browser settings. Pl...",
+    "timestamp": "2026-01-22T08:09:51.124446"
+  }
+]

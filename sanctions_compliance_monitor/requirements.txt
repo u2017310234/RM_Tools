@@ -107,3 +107,41 @@ openai>=0.23.0  # For GPT integration if needed
 # - For spaCy: python -m spacy download en_core_web_sm zh_core_web_sm
 # - For Selenium: ChromeDriver or GeckoDriver
 # - For some ML models: Additional model files
+Project Request: Financial Report Fetcher MCP
+Goal:
+Create a standardized MCP Server (Model Context Protocol) that provides a single tool: fetch_financial_report.
+This tool abstracts away the complexity of finding and parsing financial reports.
+Tech Stack (The "No-Reinvention" Stack):
+ * Server Framework: mcp (Python SDK) or fastmcp.
+  * Navigator (Finding the URL): browser-use (Python library). This lib already implements the "LLM controlling Playwright" logic perfectly. We just use it.
+   * Extractor (Cleaning the Data): firecrawl-py.
+    * LLM: langchain-openai (to power browser-use).
+    Tool Specification:
+     * Tool Name: fetch_financial_report
+      * Arguments:
+         * entity (str): e.g., "Citigroup"
+            * report_type (str): e.g., "Pillar 3 Disclosure"
+               * period (str): e.g., "Q3 2024"
+                * Returns: JSON
+                   {
+                      "status": "success",
+                        "pdf_url": "https://...",
+                          "markdown_content": "# Pillar 3 Disclosures...",
+                            "source": "Citigroup Official Site"
+                   }
+
+                   Workflow Logic (Inside the Tool):
+                    * Step 1: Find the URL (The Agentic Search)
+                       * Initialize a Agent from browser-use.
+                          * Task Prompt: "Go to {entity}'s investor relations site. Navigate through the menus to find the {report_type} for {period}. Return ONLY the direct URL to the PDF or HTML report. Do not download it, just get the link."
+                             * Run the agent and capture the result (the URL).
+                              * Step 2: Clean and Extract (The Scraper)
+                                 * Take the URL found in Step 1.
+                                    * Call firecrawl.scrape_url(url, params={'formats': ['markdown']}).
+                                       * If it's a PDF, Firecrawl handles OCR/Parsing automatically.
+                                        * Step 3: Return
+                                           * Combine the URL and the Markdown text into the final JSON response.
+                                           Implementation Details:
+                                            * Use python-dotenv to manage OPENAI_API_KEY and FIRECRAWL_API_KEY.
+                                             * Error Handling: If browser-use fails to find a link after X steps, return a specific error message.
+                   }

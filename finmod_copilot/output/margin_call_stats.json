@@ -1,0 +1,25 @@
+{
+  "filename": "Margin Call.xlsm",
+  "file_size_kb": 19.91,
+  "sheets": [
+    "Sheet1"
+  ],
+  "total_formulas": 13,
+  "formulas_by_sheet": {
+    "Sheet1": 13
+  },
+  "function_usage": {
+    "SQRT": 4,
+    "NORMSDIST": 3,
+    "EXP": 2,
+    "STDEV": 1,
+    "LN": 1
+  },
+  "reference_stats": {
+    "local_references": 12,
+    "range_references": 1,
+    "cross_sheet_references": 0
+  },
+  "named_ranges": 0,
+  "has_vba": true
+}

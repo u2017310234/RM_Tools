@@ -1,0 +1,18 @@
+Margin Call 表格公式清單
+檔案: Margin Call.xlsm
+總公式數: 13
+================================================================================
+
+Sheet1!E1	=1+1+2
+Sheet1!B7	=(B3+B4)/B5
+Sheet1!I18	=STDEV(U12:U35)*SQRT(12)
+Sheet1!I20	=I13+I14/2
+Sheet1!I21	=I16*I17
+Sheet1!I26	=(I24-I20)/(I24*I25)
+Sheet1!I27	=(1-NORMSDIST(I26))/2
+Sheet1!I31	=LN(I24/(I20*EXP(-I19*I15)))/(I25*SQRT(I15))+I25*SQRT(I15)/2
+Sheet1!I32	=I31-I25*SQRT(I15)
+Sheet1!I33	=NORMSDIST(I31)
+Sheet1!I34	=NORMSDIST(I32)
+Sheet1!I35	=I24*I33-I20*EXP(-I15*I19)*I34
+Sheet1!I36	=I35-I21
